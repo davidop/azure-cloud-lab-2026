@@ -22,7 +22,7 @@ current_phase: 4
 See: .planning/PROJECT.md (updated 2026-11-16)
 
 **Core value:** Un estudiante puede añadir tareas y comprobar su progreso, y los datos persisten tras recargar la página.
-**Current focus:** Phase 3 — Delete with Confirmation
+**Current focus:** Milestone v1.0 shipped — awaiting next milestone
 
 ## Current Position
 
@@ -72,10 +72,12 @@ None yet.
 
 ### Open Decisions / Blockers
 
-- Phase 3: confirmación de borrado `<dialog>` vs `window.confirm` (decidir en discuss-phase)
-- Supuestos a documentar: redondeo `Math.round`, filtro no persistido
-- Verificar requisito de Node para Vite 6 (20.19+/22.12+)
-- Decidir al inicio de Phase 1 si se usa Vitest/Playwright (opcional; v2-03)
+- Phase 3: confirmación de borrado con `<dialog>` nativo (resuelto en discuss-phase 3)
+- Supuestos documentados: redondeo `Math.round`, filtro no persistido
+- Node requerido para Vite 6: 20.19+/22.12+
+- Sin Vitest/Playwright: tests con `node --test`
+
+None open.
 
 ## Session Continuity
 

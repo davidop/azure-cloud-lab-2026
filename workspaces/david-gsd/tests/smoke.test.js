@@ -198,3 +198,12 @@ test('post-delete focus uses dataset comparison, not id-interpolated selectors (
   assert.match(c, /dataset\.taskId\s*===/);
   assert.ok(!/querySelector\(\s*`[^`]*\$\{/.test(c), 'selector interpolation in main.js');
 });
+
+test('debt fixes: toggle focus targets the toggle, delete falls back to previous item, save failure is announced', () => {
+  const list = code(join(root, 'src/ui/taskList.js'));
+  assert.match(list, /li\.querySelector\('\[data-testid="task-toggle"\]'\)/);
+  const c = code(join(root, 'src/main.js'));
+  assert.match(c, /visible\[idx \+ 1\] \?\? visible\[idx - 1\]/);
+  assert.match(c, /setAttribute\('role', 'alert'\)/);
+  assert.match(c, /saveWarning\.hidden = store\.isPersisted\(\)/);
+});

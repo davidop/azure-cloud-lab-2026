@@ -30,17 +30,33 @@ const filterBar = renderFilterBar((filter) => {
 const progress = renderProgress();
 const confirmDialog = createConfirmDialog();
 
-main.append(h1, renderTaskForm(store), filterBar.element, progress.element, listContainer, confirmDialog.element);
+const saveWarning = document.createElement('p');
+saveWarning.className = 'save-warning';
+saveWarning.setAttribute('role', 'alert');
+saveWarning.setAttribute('data-testid', 'save-warning');
+saveWarning.hidden = true;
+saveWarning.textContent =
+  'No se pudo guardar en este navegador. Los cambios se perderán al recargar la página.';
+
+main.append(
+  h1,
+  saveWarning,
+  renderTaskForm(store),
+  filterBar.element,
+  progress.element,
+  listContainer,
+  confirmDialog.element,
+);
 app.replaceChildren(main);
 
 // Post-delete focus (D-06). Same idea as the Phase 2 getFallbackFocus/restoreFocus
 // logic: prefer the natural target, else fall back to a stable focusable element
 // (here the list container, tabindex=-1). Ids are compared via dataset, never
 // interpolated into a selector (T-03-05).
-function focusAfterDelete(nextId) {
-  if (nextId !== null) {
+function focusAfterDelete(targetId) {
+  if (targetId !== null) {
     for (const li of listContainer.querySelectorAll('li')) {
-      if (li.dataset.taskId === nextId) {
+      if (li.dataset.taskId === targetId) {
         const btn = li.querySelector('[data-testid="task-delete"]');
         if (btn) {
           btn.focus();
@@ -57,8 +73,9 @@ function confirmAndDelete(task, button) {
   // Compute the next visible task BEFORE deleting (D-06: "next element").
   const visible = filterTasks(store.getTasks(), activeFilter);
   const idx = visible.findIndex((t) => t.id === task.id);
-  const next = idx >= 0 ? visible[idx + 1] : undefined;
-  const nextId = next ? String(next.id) : null;
+  // Prefer the next item; when deleting the last one, fall back to the previous.
+  const neighbour = idx >= 0 ? (visible[idx + 1] ?? visible[idx - 1]) : undefined;
+  const nextId = neighbour ? String(neighbour.id) : null;
   return confirmDialog.open(task.title, button).then((ok) => {
     if (ok) {
       store.deleteTask(task.id);
@@ -69,6 +86,7 @@ function confirmAndDelete(task, button) {
 
 function render() {
   const all = store.getTasks();
+  saveWarning.hidden = store.isPersisted();
   // Progress always uses the FULL list, never the filtered one (D-03).
   progress.update(progressPercent(store.getTasks()));
   renderTaskList(

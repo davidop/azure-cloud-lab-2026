@@ -50,6 +50,7 @@ button {
 .form-error:not(:empty)::before { content: "Error: "; }
 
 .empty-state { color: #3b4763; }
+.save-warning { margin: 8px 0; padding: 8px 12px; border: 2px solid #7a1212; border-radius: 8px; background: #fdecec; color: #5c0d0d; font-weight: 600; }
 
 .task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .task-list li {

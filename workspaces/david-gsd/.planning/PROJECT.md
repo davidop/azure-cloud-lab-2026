@@ -65,7 +65,7 @@ Un estudiante puede añadir tareas y comprobar su progreso, y los datos persiste
 
 **Shipped v1.0 MVP (2026-11-16):** captura, completar/reabrir, filtros, progreso, borrado con confirmación, accesibilidad, contrato `data-testid` y README. 4 fases, 8 planes, 19/19 requisitos, 63 tests, UAT superado en todas las fases.
 
-**Tech debt conocida:** fallos de `saveTasks` (cuota/almacenamiento deshabilitado) no se notifican en la UI; `restoreFocus` asume que el toggle es el primer botón del item. Ver `milestones/v1.0-MILESTONE-AUDIT.md`.
+**Tech debt conocida:** ninguna abierta. Resuelta tras v1.0: aviso en UI cuando falla `saveTasks`, `restoreFocus` apunta al toggle por `data-testid`, y tras borrar la última tarea el foco pasa a la anterior. Histórico en `milestones/v1.0-MILESTONE-AUDIT.md`.
 
 ## Next Milestone Goals
 

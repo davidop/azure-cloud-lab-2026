@@ -5,16 +5,23 @@ export function createStore(initialTasks = [], storage = globalThis.localStorage
   let tasks = Array.isArray(initialTasks) ? [...initialTasks] : [];
   const listeners = new Set();
 
+  let persisted = true;
+
   const notify = () => listeners.forEach((fn) => fn());
+  const commit = () => {
+    persisted = saveTasks(tasks, storage);
+    notify();
+  };
 
   return {
     getTasks: () => [...tasks],
+    // False when the last save failed (quota, private mode): changes live only in memory.
+    isPersisted: () => persisted,
     addTask(title, description) {
       const result = validateTitle(title);
       if (!result.valid) return { ok: false, error: result.error };
       tasks = [...tasks, createTask(result.value, description)];
-      saveTasks(tasks, storage);
-      notify();
+      commit();
       return { ok: true };
     },
     toggleTask(id) {
@@ -22,15 +29,13 @@ export function createStore(initialTasks = [], storage = globalThis.localStorage
       tasks = tasks.map((t) =>
         t.id === id ? { ...t, status: t.status === 'completed' ? 'pending' : 'completed' } : t,
       );
-      saveTasks(tasks, storage);
-      notify();
+      commit();
       return { ok: true };
     },
     deleteTask(id) {
       if (!tasks.some((t) => t.id === id)) return { ok: false };
       tasks = tasks.filter((t) => t.id !== id);
-      saveTasks(tasks, storage);
-      notify();
+      commit();
       return { ok: true };
     },
     subscribe(fn) {

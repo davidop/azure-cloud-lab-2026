@@ -111,3 +111,18 @@ test('deleting the pending task of two gives 100% and notifies once', () => {
   assert.equal(progressPercent(store.getTasks()), 100);
   assert.equal(calls, 1);
 });
+
+test('isPersisted reports save failures and recovers when saving works again', () => {
+  let fail = true;
+  const storage = {
+    getItem: () => null,
+    setItem: () => { if (fail) throw new Error('quota'); },
+  };
+  const store = createStore([], storage);
+  assert.equal(store.isPersisted(), true);
+  store.addTask('Estudiar');
+  assert.equal(store.isPersisted(), false);
+  fail = false;
+  store.addTask('Repasar');
+  assert.equal(store.isPersisted(), true);
+});

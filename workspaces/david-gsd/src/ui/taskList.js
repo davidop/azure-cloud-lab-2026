@@ -17,7 +17,7 @@ function restoreFocus(container, id, handlers) {
   if (id === null) return;
   for (const li of container.querySelectorAll('li')) {
     if (li.dataset.taskId === id) {
-      const btn = li.querySelector('button');
+      const btn = li.querySelector('[data-testid="task-toggle"]');
       if (btn) {
         btn.focus();
         return;
