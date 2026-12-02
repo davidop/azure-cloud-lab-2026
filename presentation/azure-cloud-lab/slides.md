@@ -23,6 +23,44 @@ layout: center
 
 ---
 
+# Ponentes
+
+<div class="grid grid-cols-2 gap-10 mt-8">
+
+<div>
+
+## Jorge Fernández Sánchez
+
+Technical Lead · Devoteam
+
+Microsoft MVP
+
+.NET, Azure, Power Platform y comunidad técnica.
+
+[LinkedIn](https://www.linkedin.com/in/jorgefdezsanchez/) · [Sessionize](https://sessionize.com/jorgefdezsa/)
+
+</div>
+
+<div>
+
+## David Oliva Paredes
+
+Cloud Solution Architect · knowmad mood
+
+Microsoft MVP · Developer Technologies
+
+Azure, cloud-native, DevOps y arquitectura de IA.
+
+[LinkedIn](https://www.linkedin.com/in/davidolivaparedes/) · [Sessionize](https://sessionize.com/david-oliva/)
+
+</div>
+
+</div>
+
+<!-- Speaker content sourced from public speaker profiles and LinkedIn company listings. Official template and portrait assets pending. -->
+
+---
+
 # Generar código no es diseñar un sistema
 
 - Intención explícita y criterios verificables
