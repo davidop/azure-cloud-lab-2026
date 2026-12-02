@@ -2,7 +2,7 @@ name: Azure Cloud Lab validation
 on:
   pull_request:
   push:
-    branches: [main, 'feat/azure-cloud-lab-session']
+    branches: [main, 'feat/hybrid-zero-cost-rehearsal']
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +45,32 @@ jobs:
           trap 'kill "$api" "$protocols" 2>/dev/null || true; cat /tmp/protocols.log /tmp/api-protocols.log' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:5081/health && break; sleep 1; done
           python scripts/smoke-taskforge-ai.py
+      - name: Live profile rejects missing authorization
+        env:
+          TASKFORGE_MODE: live
+          TASKFORGE_ROUTING_PROFILE: zero-cost
+        run: |
+          if timeout 15s dotnet run --project src/TaskForge.Api -c Release --no-build --no-launch-profile > /tmp/locked.log 2>&1; then
+            echo "Unexpected startup"; exit 1
+          fi
+          grep -q "Verify isolated gateway zero-cost enforcement" /tmp/locked.log
+      - name: MAF live adapter contract against local test double
+        env:
+          TASKFORGE_MODE: live
+          TASKFORGE_ROUTING_PROFILE: zero-cost
+          TASKFORGE_ZERO_COST_GATEWAY_VERIFIED: 'true'
+          OMNIROUTE_ENDPOINT: http://127.0.0.1:20128/v1
+          OMNIROUTE_API_KEY: mock-only-not-a-real-key
+          OMNIROUTE_PLANNER_MODEL: acl-zero-planner
+          OMNIROUTE_EXECUTOR_MODEL: acl-zero-executor
+          OMNIROUTE_REVIEWER_MODEL: acl-zero-reviewer
+        run: |
+          python scripts/mock-omniroute.py > /tmp/mock-gateway.log 2>&1 &
+          gateway=$!
+          dotnet run --project src/TaskForge.Api -c Release --no-build --no-launch-profile -- --urls http://127.0.0.1:5080 > /tmp/hybrid-api.log 2>&1 &
+          api=$!
+          trap 'kill "$api" "$gateway" 2>/dev/null || true; cat /tmp/mock-gateway.log /tmp/hybrid-api.log' EXIT
+          python scripts/smoke-hybrid.py
   slides:
     runs-on: ubuntu-latest
     timeout-minutes: 10

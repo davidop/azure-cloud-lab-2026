@@ -11,6 +11,7 @@ using OpenTelemetry.Trace;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration["AllowedHosts"] = "localhost;127.0.0.1;[::1]";
 var mode = builder.Configuration["TASKFORGE_MODE"] ?? "offline";
+var routingProfile = builder.Configuration["TASKFORGE_ROUTING_PROFILE"] ?? "offline";
 var protocols = builder.Configuration["TASKFORGE_PROTOCOLS_URL"] is { Length: > 0 } protocolUrl ? new ProtocolClient(protocolUrl) : null;
 if (mode is not ("offline" or "live")) throw new InvalidOperationException("Invalid TASKFORGE_MODE");
 builder.Services.AddOpenTelemetry()
@@ -32,14 +33,20 @@ var roles = new[] {
 OpenAIClient? client = null;
 var models = new Dictionary<string, string>();
 if (mode == "live") {
+    if (routingProfile != "zero-cost") throw new InvalidOperationException("Live inference is locked: select zero-cost routing only after verifying gateway policy.");
+    if (builder.Configuration["TASKFORGE_ZERO_COST_GATEWAY_VERIFIED"] != "true") throw new InvalidOperationException("Verify isolated gateway zero-cost enforcement and allowlisted combos before enabling live inference.");
     string Required(string key) => builder.Configuration[key] ?? throw new InvalidOperationException($"Missing {key}");
     var endpoint = new Uri(Required("OMNIROUTE_ENDPOINT"), UriKind.Absolute);
-    if (endpoint.Scheme != "https" && !(endpoint.Scheme == "http" && endpoint.IsLoopback))
-        throw new InvalidOperationException("Use HTTPS or local loopback HTTP");
+    if (!endpoint.IsLoopback || endpoint.Scheme is not ("http" or "https") || endpoint.AbsolutePath.TrimEnd('/') != "/v1")
+        throw new InvalidOperationException("Use the local OmniRoute /v1 endpoint only.");
     client = new OpenAIClient(new ApiKeyCredential(Required("OMNIROUTE_API_KEY")), new OpenAIClientOptions { Endpoint = endpoint });
-    foreach (var role in roles) models[role.Name] = Required($"OMNIROUTE_{role.Name.ToUpperInvariant()}_MODEL");
+    foreach (var role in roles) {
+        var alias = Required($"OMNIROUTE_{role.Name.ToUpperInvariant()}_MODEL");
+        if (alias != $"acl-zero-{role.Name}") throw new InvalidOperationException("Only dedicated acl-zero role combos are allowed.");
+        models[role.Name] = alias;
+    }
 }
-app.MapGet("/health", () => Results.Ok(new { status = "ok", mode, protocolsEnabled = protocols is not null }));
+app.MapGet("/health", () => Results.Ok(new { status = "ok", mode, routingProfile, protocolsEnabled = protocols is not null }));
 app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellationToken) => {
     var requirement = request.Requirement?.Trim();
     if (string.IsNullOrEmpty(requirement) || requirement.Length > 500)

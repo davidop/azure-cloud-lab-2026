@@ -28,8 +28,8 @@ Abrir http://127.0.0.1:5080. La interfaz local ejecuta una secuencia determinist
 
 Para Aspire: `dotnet run --project src/TaskForge.AppHost`. Abrir la URL del dashboard que indique la consola. El AppHost orquesta la API y el servicio local [TaskForge.Protocols](src/TaskForge.Protocols/); ambos emiten trazas y métricas OpenTelemetry. MCP recupera criterios de aceptación de solo lectura; A2A delega una revisión determinista. Sin AppHost, la API funciona sin protocolos como contingencia.
 
-Para inferencia real a través de OmniRoute, configurar en la terminal (nunca en Git):
-`TASKFORGE_MODE=live`, `OMNIROUTE_ENDPOINT=http://localhost:20128/v1`, `OMNIROUTE_API_KEY`, `OMNIROUTE_PLANNER_MODEL`, `OMNIROUTE_EXECUTOR_MODEL`, `OMNIROUTE_REVIEWER_MODEL`. Los alias deben existir en el gateway. La política de fallback se configura y se verifica en OmniRoute. El modo live no cambia silenciosamente a offline ante un error. Utilizar solo datos sintéticos, endpoint de confianza, cuotas y proveedores autorizados.
+Arquitectura híbrida aprobada con bloqueo de costes. Consulta [política de routing y preparación del gateway](docs/azure-cloud-lab/hybrid-routing.md). La inferencia está deshabilitada por defecto. Solo tras verificar el gateway aislado y su política de coste cero, configurar en la terminal (nunca en Git):
+`TASKFORGE_MODE=live`, `TASKFORGE_ROUTING_PROFILE=zero-cost`, `TASKFORGE_ZERO_COST_GATEWAY_VERIFIED=true`, `OMNIROUTE_ENDPOINT=http://localhost:20128/v1`, `OMNIROUTE_API_KEY`, `OMNIROUTE_PLANNER_MODEL`, `OMNIROUTE_EXECUTOR_MODEL`, `OMNIROUTE_REVIEWER_MODEL`. Los alias obligatorios son acl-zero-planner, acl-zero-executor y acl-zero-reviewer. Los modelos facturables están fuera de la configuración aprobada. La política de fallback se configura y se verifica en OmniRoute. El modo live no cambia silenciosamente a offline ante un error. Utilizar solo datos sintéticos, endpoint de confianza, cuotas y proveedores autorizados.
 
 ```bash
 cd presentation/azure-cloud-lab
@@ -39,7 +39,7 @@ npm run dev
 
 ## Estado y límites
 
-Implementación inicial pendiente de CI y ensayo: API, tres roles secuenciales, modo offline y adaptador MAF para gateway compatible con OpenAI, instrumentación y AppHost, presentación. MCP/A2A implementados con SDKs y pendientes de nueva validación de CI; configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
+PR #1 integrada y validada: compilación, API offline, MCP/A2A real por loopback, Slidev y pruebas heredadas. [Evidencias](docs/azure-cloud-lab/validation.md). Pendientes: ensayo real de AppHost, configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
 
 MIT; conserva la licencia y atribuciones del proyecto original.
 

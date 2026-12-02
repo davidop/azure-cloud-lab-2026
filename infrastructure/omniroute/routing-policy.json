@@ -1,0 +1,44 @@
+{
+  "schema": "taskforge-policy-v1 (documentation, not an OmniRoute import format)",
+  "defaultProfile": "offline",
+  "allowedLiveProfile": "zero-cost",
+  "localEndpoint": "http://127.0.0.1:20128/v1",
+  "gatewayRequirements": {
+    "dedicatedInstanceOrVerifiedIsolation": true,
+    "strictZeroCost": true,
+    "allowlistOnly": true,
+    "denyPaidFallback": true,
+    "failClosed": true,
+    "verifyBeforeUse": true
+  },
+  "combos": [
+    {
+      "alias": "acl-zero-planner",
+      "candidates": [
+        "local reasoning model",
+        "verified zero-incremental-cost model"
+      ]
+    },
+    {
+      "alias": "acl-zero-executor",
+      "candidates": [
+        "local instruction model",
+        "verified zero-incremental-cost model"
+      ]
+    },
+    {
+      "alias": "acl-zero-reviewer",
+      "candidates": [
+        "local independent model",
+        "verified zero-incremental-cost model"
+      ]
+    }
+  ],
+  "futureHybridProviders": [
+    "Microsoft Foundry",
+    "OpenAI",
+    "Anthropic",
+    "local"
+  ],
+  "paidProvidersEnabled": false
+}
