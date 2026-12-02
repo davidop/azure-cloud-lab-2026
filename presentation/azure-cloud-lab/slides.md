@@ -19,7 +19,7 @@ Azure Cloud Lab 2026 · 4 diciembre · 20:00 CET
 layout: center
 ---
 
-<img src="./sessionize/banner.jpeg" alt="Cartel oficial de Azure Cloud Lab 2026: AI-native by design, Jorge Fernández Sánchez y David Oliva, 4 diciembre a las 20:00 CET" style="width: 100%; max-height: 430px; object-fit: contain;" />
+<img src="/sessionize/banner.jpeg" alt="Cartel oficial de Azure Cloud Lab 2026: AI-native by design, Jorge Fernández Sánchez y David Oliva, 4 diciembre a las 20:00 CET" style="width: 100%; max-height: 430px; object-fit: contain;" />
 
 ---
 
@@ -169,7 +169,7 @@ layout: center
 
 # ¡Gracias! ¿Qué te ha parecido la sesión?
 
-<img src="./sessionize/feedback-code.png" alt="Código QR oficial de feedback de Sessionize para esta charla" style="height: 310px; width: auto; object-fit: contain; background: white;" />
+<img src="/sessionize/feedback-code.png" alt="Código QR oficial de feedback de Sessionize para esta charla" style="height: 310px; width: auto; object-fit: contain; background: white;" />
 
 [Valorar la sesión en Sessionize](https://sfeedback.com/FD5G4H) · [Repositorio](https://github.com/davidop/azure-cloud-lab-2026)
 
