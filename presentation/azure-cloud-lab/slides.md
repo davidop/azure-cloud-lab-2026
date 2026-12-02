@@ -99,13 +99,24 @@ No confundir modelo solicitado con proveedor efectivo.
 
 ---
 
+# Arquitectura híbrida, costes bajo control
+
+- OmniRoute local: alias aislados por rol
+- Foundry, OpenAI, Anthropic y modelos locales: arquitectura extensible
+- **Offline por defecto.** Live solo con política de coste cero verificada
+- Sin fallback facturable ni creación de recursos sin autorización
+
+Si no hay ruta gratuita verificable, se muestra el error y se pasa explícitamente a offline.
+
+---
+
 # MCP y A2A: fronteras distintas
 
 **MCP**: herramientas y contexto accesibles mediante contrato.
 
 **A2A**: interoperabilidad entre agentes.
 
-Son complementarios, no equivalentes al routing de modelos. TaskForge.Protocols: herramienta de criterios de aceptación (MCP) y revisor de política determinista (A2A). Verificar llamadas reales en el ensayo.
+Son complementarios, no equivalentes al routing de modelos. TaskForge.Protocols: herramienta de criterios de aceptación (MCP) y revisor de política determinista (A2A). Llamadas reales verificadas en CI por loopback; ensayo Aspire pendiente.
 
 ---
 
