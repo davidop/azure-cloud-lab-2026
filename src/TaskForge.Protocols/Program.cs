@@ -38,7 +38,7 @@ public sealed class PolicyReviewer : IAgentHandler
         var verdict = string.IsNullOrWhiteSpace(text) || text.Length > 8000
             ? "A2A policy review: invalid or oversized proposal."
             : "A2A policy review: require acceptance tests, explicit human approval for writes, and trace evidence. This deterministic policy is not proof of test execution.";
-        await responder.ReplyAsync(verdict, cancellationToken);
+        await responder.ReplyAsync(verdict, cancellationToken: cancellationToken);
     }
     public static AgentCard GetAgentCard(string url) => new()
     {

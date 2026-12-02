@@ -14,3 +14,7 @@ Commit b78a1b559c901fbc8b2de96efe351ca02ed05ce5 adds independent local service a
 ## Still required
 
 Actual Aspire dashboard rehearsal and trace inspection; inspect dependency audit output; manual accessibility testing; configure authorized model aliases on a trusted OmniRoute gateway and test live routing/fallback. No secrets or paid cloud calls in CI. Official event banner and Sessionize feedback QR not yet supplied.
+
+## Security and protocol remediation
+
+[CI 46937521792](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46937521792) detected two C# SDK signature errors and Aspire 13.6.4 security advisories. Corrected signatures and pinned 13.6.5 per [GHSA-4g86-54fm-h9h8](https://github.com/advisories/GHSA-4g86-54fm-h9h8) and [GHSA-f7vh-h5g3-7jrh](https://github.com/advisories/GHSA-f7vh-h5g3-7jrh). Treat NU1903/NU1904 as build errors. Revalidation required.

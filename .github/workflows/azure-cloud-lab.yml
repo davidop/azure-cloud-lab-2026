@@ -21,9 +21,9 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Build AppHost and API
-        run: dotnet build src/TaskForge.AppHost -c Release
+        run: dotnet build src/TaskForge.AppHost -c Release -warnaserror:NU1903,NU1904
       - name: Dependency audit (no live calls)
-        run: dotnet list src/TaskForge.Api package --vulnerable --include-transitive && dotnet list src/TaskForge.Protocols package --vulnerable --include-transitive
+        run: dotnet list src/TaskForge.Api package --vulnerable --include-transitive && dotnet list src/TaskForge.Protocols package --vulnerable --include-transitive && dotnet list src/TaskForge.AppHost package --vulnerable --include-transitive
       - name: Offline API acceptance
         env:
           TASKFORGE_MODE: offline

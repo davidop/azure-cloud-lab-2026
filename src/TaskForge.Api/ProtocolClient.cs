@@ -30,7 +30,7 @@ internal sealed class ProtocolClient
         var client = new A2AClient(new Uri(_baseUrl, "/a2a"));
         var response = await client.SendMessageAsync(new SendMessageRequest
         {
-            Message = new Message { MessageId = Guid.NewGuid().ToString("N"), Role = Role.User, Parts = [Part.FromText(proposal)] }
+            Message = new Message { MessageId = Guid.NewGuid().ToString("N"), Role = A2A.Role.User, Parts = [Part.FromText(proposal)] }
         }, cancellationToken: token);
         if (response.PayloadCase != SendMessageResponseCase.Message) throw new InvalidOperationException("Expected a synchronous A2A policy response.");
         return response.Message!.Parts[0].Text ?? throw new InvalidOperationException("Missing A2A review.");
