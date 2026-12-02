@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "version": "omniroute-combos-v1"
+  },
+  "mode": "merge",
+  "combos": [
+    {
+      "name": "acl-zero-planner",
+      "description": "Azure Cloud Lab 2026 planner: explicit local-only routing; verify Ollama connection and disable remote fallback before use.",
+      "strategy": "priority",
+      "models": [
+        "ollama-local/llama3.1:latest",
+        "ollama-local/qwen2.5-coder:3b"
+      ],
+      "allowedProviders": [
+        "ollama-local"
+      ],
+      "config": {
+        "maxRetries": 0,
+        "maxGlobalAttempts": 2,
+        "hedging": false,
+        "shadowRouting": {
+          "enabled": false
+        },
+        "disableSessionStickiness": true,
+        "comboTimeoutMs": 18000
+      }
+    },
+    {
+      "name": "acl-zero-executor",
+      "description": "Azure Cloud Lab 2026 executor: explicit local-only routing; verify Ollama connection and disable remote fallback before use.",
+      "strategy": "priority",
+      "models": [
+        "ollama-local/qwen2.5-coder:3b",
+        "ollama-local/llama3.1:latest"
+      ],
+      "allowedProviders": [
+        "ollama-local"
+      ],
+      "config": {
+        "maxRetries": 0,
+        "maxGlobalAttempts": 2,
+        "hedging": false,
+        "shadowRouting": {
+          "enabled": false
+        },
+        "disableSessionStickiness": true,
+        "comboTimeoutMs": 18000
+      }
+    },
+    {
+      "name": "acl-zero-reviewer",
+      "description": "Azure Cloud Lab 2026 reviewer: explicit local-only routing; verify Ollama connection and disable remote fallback before use.",
+      "strategy": "priority",
+      "models": [
+        "ollama-local/llama3.1:latest",
+        "ollama-local/qwen2.5-coder:3b"
+      ],
+      "allowedProviders": [
+        "ollama-local"
+      ],
+      "config": {
+        "maxRetries": 0,
+        "maxGlobalAttempts": 2,
+        "hedging": false,
+        "shadowRouting": {
+          "enabled": false
+        },
+        "disableSessionStickiness": true,
+        "comboTimeoutMs": 18000
+      }
+    }
+  ]
+}
