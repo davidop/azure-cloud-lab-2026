@@ -1,0 +1,36 @@
+name: Import Tajamar baseline (one time)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-tajamar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-tajamar-baseline
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Import pinned public source and preserve history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: 35179fcddb7a26581dc0e959f679a846972f5356
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "davidop/azure-cloud-lab-2026"
+          git init work
+          cd work
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' fetch origin main
+          git checkout -b main FETCH_HEAD
+          git fetch https://github.com/davidop/tajamar-game-of-prompts.git "$SOURCE_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
+          if git merge-base --is-ancestor "$SOURCE_SHA" HEAD; then exit 0; fi
+          git merge --allow-unrelated-histories --no-ff "$SOURCE_SHA" -m "Import pinned Tajamar baseline and preserve upstream history"
+          git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin HEAD:refs/heads/main
