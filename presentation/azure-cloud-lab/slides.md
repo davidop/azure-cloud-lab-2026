@@ -16,6 +16,12 @@ Azure Cloud Lab 2026 · 4 diciembre · 20:00 CET
 <!-- 00–05. Abrir con la diferencia entre generar código y construir un sistema. -->
 
 ---
+layout: center
+---
+
+<img src="/sessionize/banner.jpeg" alt="Cartel oficial de Azure Cloud Lab 2026: AI-native by design, Jorge Fernández Sánchez y David Oliva, 4 diciembre a las 20:00 CET" style="width: 100%; max-height: 430px; object-fit: contain;" />
+
+---
 
 # Generar código no es diseñar un sistema
 
@@ -157,4 +163,13 @@ Requisito sintético: organizar la entrega de un proyecto .NET con pruebas.
 
 [Repositorio y materiales](https://github.com/davidop/azure-cloud-lab-2026)
 
-Feedback: incorporar el QR oficial de Sessionize antes del directo.
+---
+layout: center
+---
+
+# ¡Gracias! ¿Qué te ha parecido la sesión?
+
+<img src="/sessionize/feedback-code.png" alt="Código QR oficial de feedback de Sessionize para esta charla" style="height: 310px; width: auto; object-fit: contain; background: white;" />
+
+[Valorar la sesión en Sessionize](https://sfeedback.com/FD5G4H) · [Repositorio](https://github.com/davidop/azure-cloud-lab-2026)
+
