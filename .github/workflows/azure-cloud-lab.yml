@@ -1,0 +1,67 @@
+name: Azure Cloud Lab validation
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/azure-cloud-lab-session']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-lab-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build AppHost and API
+        run: dotnet build src/TaskForge.AppHost -c Release -warnaserror:NU1903,NU1904
+      - name: Dependency audit (no live calls)
+        run: dotnet list src/TaskForge.Api package --vulnerable --include-transitive && dotnet list src/TaskForge.Protocols package --vulnerable --include-transitive && dotnet list src/TaskForge.AppHost package --vulnerable --include-transitive
+      - name: Offline API acceptance
+        env:
+          TASKFORGE_MODE: offline
+        run: |
+          dotnet run --project src/TaskForge.Api -c Release --no-build --no-launch-profile -- --urls http://127.0.0.1:5080 > /tmp/taskforge.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/taskforge.log' EXIT
+          python scripts/smoke-taskforge-ai.py
+      - name: MCP and A2A loopback acceptance
+        env:
+          TASKFORGE_MODE: offline
+          TASKFORGE_PROTOCOLS_URL: http://127.0.0.1:5081
+          EXPECT_PROTOCOLS: '1'
+        run: |
+          dotnet run --project src/TaskForge.Protocols -c Release --no-build --no-launch-profile -- --urls http://127.0.0.1:5081 > /tmp/protocols.log 2>&1 &
+          protocols=$!
+          dotnet run --project src/TaskForge.Api -c Release --no-build --no-launch-profile -- --urls http://127.0.0.1:5080 > /tmp/api-protocols.log 2>&1 &
+          api=$!
+          trap 'kill "$api" "$protocols" 2>/dev/null || true; cat /tmp/protocols.log /tmp/api-protocols.log' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5081/health && break; sleep 1; done
+          python scripts/smoke-taskforge-ai.py
+  slides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: presentation/azure-cloud-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-cloud-lab-slides
+          path: presentation/azure-cloud-lab/dist/
+          if-no-files-found: error

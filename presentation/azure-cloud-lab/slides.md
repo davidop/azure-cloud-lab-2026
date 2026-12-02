@@ -1,0 +1,149 @@
+---
+theme: default
+title: "AI-native by design"
+colorSchema: dark
+layout: cover
+---
+
+# AI-native by design
+
+## SDD, multi-agente y routing multi-modelo en .NET
+
+Jorge Fernández Sánchez · David Oliva Paredes
+
+Azure Cloud Lab 2026 · 4 diciembre · 20:00 CET
+
+<!-- 00–05. Abrir con la diferencia entre generar código y construir un sistema. -->
+
+---
+
+# Generar código no es diseñar un sistema
+
+- Intención explícita y criterios verificables
+- Agentes especializados con límites
+- Modelos intercambiables
+- Aplicación distribuida observable
+
+**Intent → Spec → Agents → Models → Distributed App → Observability → Production**
+
+---
+
+# Un PRD, dos caminos SDD
+
+| Spec Kit | GSD Core |
+|---|---|
+| Constitución, especificación, plan, tareas | Contexto, roadmap, fases, planes |
+| Jorge | David |
+| Mismo contrato TaskForge | Mismo contrato TaskForge |
+
+Evidencias históricas: código y Playwright compartidos en Game of Prompts. No son resultados de esta nueva versión.
+
+---
+
+# Del MVP estático al sistema agentic
+
+El PRD original prohibía backend e IA.
+
+La nueva especificación introduce:
+- Tres roles y resultados propuestos
+- Gateway configurable, modo offline explícito
+- Trazas, métricas y orquestación
+- Herramientas autorizadas y aprobación antes de efectos
+
+---
+
+# Dos planos, una arquitectura
+
+```mermaid
+flowchart LR
+  I[Intent] --> S[SDD] --> C[Code and tests]
+  C --> A[ASP.NET Core]
+  A --> P[Planner] --> E[Executor] --> R[Reviewer]
+  P --> G[OmniRoute]
+  E --> G
+  R --> G
+  G --> M[Authorized models]
+  A --> T[MCP: criteria]
+  R --> Q[A2A: policy review]
+  A --> O[OpenTelemetry]
+  T --> O
+  Q --> O
+```
+
+Build time no es runtime. Aspire orquesta servicios; el código orquesta roles.
+
+---
+
+# Microsoft Agent Framework
+
+- Planner: descompone requisitos
+- Executor: propone tareas; no escribe sistemas externos
+- Reviewer: señala lagunas y riesgos
+- Live: agentes MAF mediante cliente OpenAI-compatible
+- Offline: secuencia determinista; sin inferencia
+
+---
+
+# Routing multi-modelo con OmniRoute
+
+Una interfaz estable; políticas y proveedores desacoplados.
+
+| Decisión | Evidencia |
+|---|---|
+| Alias por rol | Configuración |
+| Selección efectiva | Logs del gateway |
+| Fallback | Error controlado y ruta alternativa |
+| Coste | Uso medido, cuotas autorizadas |
+
+No confundir modelo solicitado con proveedor efectivo.
+
+---
+
+# MCP y A2A: fronteras distintas
+
+**MCP**: herramientas y contexto accesibles mediante contrato.
+
+**A2A**: interoperabilidad entre agentes.
+
+Son complementarios, no equivalentes al routing de modelos. TaskForge.Protocols: herramienta de criterios de aceptación (MCP) y revisor de política determinista (A2A). Verificar llamadas reales en el ensayo.
+
+---
+
+# Aspire + OpenTelemetry
+
+- AppHost: API y servicio de protocolos, dependencias y ejecución local
+- Dashboard: recursos, logs y trazas
+- Una traza, tres roles y spans HTTP/MCP/A2A
+- Latencia y errores; no registrar prompts ni secretos
+
+Abrir dashboard y correlacionar el identificador de ejecución.
+
+---
+
+# Demo · TaskForge AI
+
+Requisito sintético: organizar la entrega de un proyecto .NET con pruebas.
+
+1. Ejecutar la propuesta offline y observar las tres etapas.
+2. Si el gateway está validado, ejecutar en live.
+3. Inspeccionar traza y alias; verificar ruta real en gateway.
+4. Si falla, mostrar error y cambiar explícitamente a offline.
+
+---
+
+# De demo a producción
+
+- Identidad, autorización y aprobación humana
+- Cuotas, timeout, políticas de routing y privacidad
+- Tests de contrato, evaluación y observabilidad
+- IaC y despliegue solo después de validar
+
+---
+
+# Conclusiones y preguntas
+
+**SDD reduce ambigüedad. Los agentes amplían capacidades. La arquitectura pone límites.**
+
+[Repositorio y materiales](https://github.com/davidop/azure-cloud-lab-2026)
+
+Feedback: incorporar el QR oficial de Sessionize antes del directo.

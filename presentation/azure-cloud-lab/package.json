@@ -1,0 +1,13 @@
+{
+  "name": "azure-cloud-lab-2026-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --port 3030",
+    "build": "slidev build --base /azure-cloud-lab-2026/"
+  },
+  "dependencies": {
+    "@slidev/cli": "52.11.3",
+    "@slidev/theme-default": "0.25.0"
+  }
+}
