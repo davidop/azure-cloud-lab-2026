@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+node_modules/
+**/node_modules/
+**/dist/
+**/.vite/
+workspaces/*
+!workspaces/jorge-speckit/
+!workspaces/david-gsd/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+
+# Copias aisladas para ensayar la demo sin modificar el repositorio docente
+demos/
