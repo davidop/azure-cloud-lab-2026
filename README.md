@@ -42,3 +42,9 @@ npm run dev
 Implementación inicial pendiente de CI y ensayo: API, tres roles secuenciales, modo offline y adaptador MAF para gateway compatible con OpenAI, instrumentación y AppHost, presentación. MCP/A2A, configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
 
 MIT; conserva la licencia y atribuciones del proyecto original.
+
+## Evidencias históricas de Tajamar (no de la nueva demo)
+
+![GSD Core TaskForge screenshot](assets/screenshots/gsd-core.png)
+
+![Spec Kit TaskForge screenshot](assets/screenshots/spec-kit.png)

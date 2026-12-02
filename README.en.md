@@ -5,3 +5,9 @@ December 4, 2026 · 20:00 CET · Jorge Fernández Sánchez and David Oliva Pared
 This repository extends the original [Tajamar Game of Prompts](https://github.com/davidop/tajamar-game-of-prompts) TaskForge comparison to an agentic .NET application. See the [Spanish README](README.md), [incremental specification](specs/taskforge-ai/spec.md), [architecture](docs/azure-cloud-lab/architecture.md) and [Slidev deck](presentation/azure-cloud-lab/slides.md).
 
 Offline mode is deterministic and is not model inference. Live mode needs a trusted, configured OmniRoute gateway. No cloud resources have been provisioned; MCP, A2A and live failover remain pending. Initial implementation requires validation.
+
+## Historical Tajamar evidence (not from the new demo)
+
+![GSD Core TaskForge screenshot](assets/screenshots/gsd-core.png)
+
+![Spec Kit TaskForge screenshot](assets/screenshots/spec-kit.png)
