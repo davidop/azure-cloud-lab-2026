@@ -31,6 +31,9 @@ jobs:
           git fetch https://github.com/davidop/tajamar-game-of-prompts.git "$SOURCE_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$SOURCE_SHA"
           if git merge-base --is-ancestor "$SOURCE_SHA" HEAD; then exit 0; fi
-          git merge --allow-unrelated-histories --no-ff "$SOURCE_SHA" -m "Import pinned Tajamar baseline and preserve upstream history"
+          git merge --allow-unrelated-histories --no-ff --no-commit "$SOURCE_SHA"
+          # Keep only the approved bootstrap workflow in the destination tip.
+          git rm -f -- .github/workflows/accessibility-baseline.yml .github/workflows/capture-screenshots.yml .github/workflows/capture-showcase.yml .github/workflows/dashboard-pages.yml .github/workflows/quality.yml
+          git commit -m "Import pinned Tajamar baseline; reconfigure CI separately"
           git merge-base --is-ancestor "$SOURCE_SHA" HEAD
           git -c credential.helper='!f() { echo username=x-access-token; echo password="$GH_TOKEN"; }; f' push origin HEAD:refs/heads/main
