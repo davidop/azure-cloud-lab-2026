@@ -16,3 +16,11 @@ test-results/
 
 # Copias aisladas para ensayar la demo sin modificar el repositorio docente
 demos/
+
+# .NET local build output and secrets
+**/bin/
+**/obj/
+*.user
+.env
+.env.*
+!.env.example

@@ -1,4 +1,5 @@
 import json
+import os
 import urllib.request
 import urllib.error
 import time
@@ -26,6 +27,15 @@ status, response = propose("Organizar una entrega .NET")
 assert status == 200 and response["mode"] == "offline"
 assert [s["role"] for s in response["steps"]] == ["planner", "executor", "reviewer"]
 assert all(s["requestedModel"] == "none" and s["output"] for s in response["steps"])
+if os.environ.get("EXPECT_PROTOCOLS") == "1":
+    assert "AI-02" in response["protocols"]["mcpCriteria"]
+    assert "A2A policy review:" in response["protocols"]["a2aReview"]
+    with urllib.request.urlopen("http://127.0.0.1:5081/.well-known/agent-card.json", timeout=5) as r:
+        assert json.load(r)["name"] == "TaskForge Policy Reviewer"
+    print("MCP tool and A2A policy responder exercised over loopback HTTP.")
+else:
+    assert response["protocols"]["mcpCriteria"] is None
+    assert response["protocols"]["a2aReview"] is None
 assert propose(" ")[0] == 400
 assert propose("x" * 501)[0] == 400
 print("Offline API smoke tests passed; not live inference evidence.")

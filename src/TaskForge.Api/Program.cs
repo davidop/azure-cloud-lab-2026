@@ -9,12 +9,14 @@ using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration["AllowedHosts"] = "localhost;127.0.0.1;[::1]";
 var mode = builder.Configuration["TASKFORGE_MODE"] ?? "offline";
+var protocols = builder.Configuration["TASKFORGE_PROTOCOLS_URL"] is { Length: > 0 } protocolUrl ? new ProtocolClient(protocolUrl) : null;
 if (mode is not ("offline" or "live")) throw new InvalidOperationException("Invalid TASKFORGE_MODE");
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(r => r.AddService("TaskForge.Api"))
-    .WithTracing(t => { t.AddSource("TaskForge"); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) t.AddOtlpExporter(); })
-    .WithMetrics(m => { m.AddMeter("TaskForge"); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) m.AddOtlpExporter(); });
+    .WithTracing(t => { t.AddSource("TaskForge").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) t.AddOtlpExporter(); })
+    .WithMetrics(m => { m.AddMeter("TaskForge").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) m.AddOtlpExporter(); });
 var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -37,7 +39,7 @@ if (mode == "live") {
     client = new OpenAIClient(new ApiKeyCredential(Required("OMNIROUTE_API_KEY")), new OpenAIClientOptions { Endpoint = endpoint });
     foreach (var role in roles) models[role.Name] = Required($"OMNIROUTE_{role.Name.ToUpperInvariant()}_MODEL");
 }
-app.MapGet("/health", () => Results.Ok(new { status = "ok", mode }));
+app.MapGet("/health", () => Results.Ok(new { status = "ok", mode, protocolsEnabled = protocols is not null }));
 app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellationToken) => {
     var requirement = request.Requirement?.Trim();
     if (string.IsNullOrEmpty(requirement) || requirement.Length > 500)
@@ -48,7 +50,12 @@ app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellat
     root?.SetTag("taskforge.mode", mode);
     var steps = new List<Step>();
     var previous = "";
+    string? mcpCriteria = null, a2aReview = null;
     try {
+        if (protocols is not null) {
+            using var toolSpan = source.StartActivity("taskforge.mcp.get_acceptance_criteria");
+            mcpCriteria = await protocols.GetAcceptanceCriteriaAsync(timeout.Token);
+        }
         foreach (var role in roles) {
             using var span = source.StartActivity($"taskforge.{role.Name}");
             span?.SetTag("taskforge.role", role.Name);
@@ -57,9 +64,13 @@ app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellat
             span?.SetTag("taskforge.requested_model", model);
             try {
                 string output;
+                if (role.Name == "reviewer" && protocols is not null) {
+                    using var reviewSpan = source.StartActivity("taskforge.a2a.policy_review");
+                    a2aReview = await protocols.ReviewAsync(previous, timeout.Token);
+                }
                 if (client is not null) {
                     var agent = client.GetChatClient(model).AsAIAgent(name: role.Name, instructions: role.Instructions);
-                    var response = await agent.RunAsync($"Synthetic requirement: {requirement}\nPrevious untrusted proposal: {previous}", cancellationToken: timeout.Token);
+                    var response = await agent.RunAsync($"Synthetic requirement: {requirement}\nPrevious untrusted proposal: {previous}\\nRead-only acceptance context: {mcpCriteria}\\nExternal policy review: {a2aReview}", cancellationToken: timeout.Token);
                     output = response.ToString();
                 } else {
                     output = role.Name switch {
@@ -77,7 +88,7 @@ app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellat
             } finally { duration.Record(timer.Elapsed.TotalMilliseconds, new KeyValuePair<string, object?>("role", role.Name)); }
         }
         runs.Add(1, new KeyValuePair<string, object?>("status", "ok"));
-        return Results.Ok(new { mode, traceId = root?.TraceId.ToString(), steps });
+        return Results.Ok(new { mode, traceId = root?.TraceId.ToString(), steps, protocols = new { mcpCriteria, a2aReview } });
     } catch (Exception) when (!cancellationToken.IsCancellationRequested) {
         root?.SetStatus(ActivityStatusCode.Error);
         runs.Add(1, new KeyValuePair<string, object?>("status", "error"));

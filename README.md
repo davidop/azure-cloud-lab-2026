@@ -26,7 +26,7 @@ dotnet run --project src/TaskForge.Api -- --urls http://127.0.0.1:5080
 
 Abrir http://127.0.0.1:5080. La interfaz local ejecuta una secuencia determinista, identificada como **offline**, sin llamar a ningún modelo. No confundirla con inferencia real.
 
-Para Aspire: `dotnet run --project src/TaskForge.AppHost`. Abrir la URL del dashboard que indique la consola. El AppHost orquesta la API; el API emite trazas y métricas OpenTelemetry.
+Para Aspire: `dotnet run --project src/TaskForge.AppHost`. Abrir la URL del dashboard que indique la consola. El AppHost orquesta la API y el servicio local [TaskForge.Protocols](src/TaskForge.Protocols/); ambos emiten trazas y métricas OpenTelemetry. MCP recupera criterios de aceptación de solo lectura; A2A delega una revisión determinista. Sin AppHost, la API funciona sin protocolos como contingencia.
 
 Para inferencia real a través de OmniRoute, configurar en la terminal (nunca en Git):
 `TASKFORGE_MODE=live`, `OMNIROUTE_ENDPOINT=http://localhost:20128/v1`, `OMNIROUTE_API_KEY`, `OMNIROUTE_PLANNER_MODEL`, `OMNIROUTE_EXECUTOR_MODEL`, `OMNIROUTE_REVIEWER_MODEL`. Los alias deben existir en el gateway. La política de fallback se configura y se verifica en OmniRoute. El modo live no cambia silenciosamente a offline ante un error. Utilizar solo datos sintéticos, endpoint de confianza, cuotas y proveedores autorizados.
@@ -39,7 +39,7 @@ npm run dev
 
 ## Estado y límites
 
-Implementación inicial pendiente de CI y ensayo: API, tres roles secuenciales, modo offline y adaptador MAF para gateway compatible con OpenAI, instrumentación y AppHost, presentación. MCP/A2A, configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
+Implementación inicial pendiente de CI y ensayo: API, tres roles secuenciales, modo offline y adaptador MAF para gateway compatible con OpenAI, instrumentación y AppHost, presentación. MCP/A2A implementados con SDKs y pendientes de nueva validación de CI; configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
 
 MIT; conserva la licencia y atribuciones del proyecto original.
 

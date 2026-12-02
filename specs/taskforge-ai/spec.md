@@ -10,7 +10,7 @@ The original RF-01–RF-07 contract and Node/Vite snapshots remain unchanged. Th
 | AI-04 | Rehearse without inference | Explicit offline label; deterministic response; no remote requests |
 | AI-05 | Observe execution | One trace per run, span per role, bounded metric labels, no prompts in telemetry |
 | AI-06 | Orchestrate locally | Aspire AppHost starts API and dashboard; validate real traces |
-| AI-07 | Integrate MCP and A2A | Pending; demonstrate actual protocol calls with allowlisted tools and human approval before writes |
+| AI-07 | Integrate MCP and A2A | Real MCP SDK tool and A2A SDK synchronous policy responder over loopback; verify via CI. No write tools. |
 | AI-08 | Route and fail over | Pending live test; configure authorized model combos and capture actual provider/failover evidence |
 | AI-09 | Ship responsibly | Build, smoke tests, dependency audit, manual accessibility rehearsal; no cloud deployment without authorization |
 

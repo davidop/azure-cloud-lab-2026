@@ -63,7 +63,11 @@ flowchart LR
   E --> G
   R --> G
   G --> M[Authorized models]
+  A --> T[MCP: criteria]
+  R --> Q[A2A: policy review]
   A --> O[OpenTelemetry]
+  T --> O
+  Q --> O
 ```
 
 Build time no es runtime. Aspire orquesta servicios; el código orquesta roles.
@@ -101,15 +105,15 @@ No confundir modelo solicitado con proveedor efectivo.
 
 **A2A**: interoperabilidad entre agentes.
 
-Son complementarios, no equivalentes al routing de modelos. Demostrar solo integraciones verificadas; pendientes en el primer incremento.
+Son complementarios, no equivalentes al routing de modelos. TaskForge.Protocols: herramienta de criterios de aceptación (MCP) y revisor de política determinista (A2A). Verificar llamadas reales en el ensayo.
 
 ---
 
 # Aspire + OpenTelemetry
 
-- AppHost: dependencias y ejecución local
+- AppHost: API y servicio de protocolos, dependencias y ejecución local
 - Dashboard: recursos, logs y trazas
-- Una traza y tres spans por ejecución
+- Una traza, tres roles y spans HTTP/MCP/A2A
 - Latencia y errores; no registrar prompts ni secretos
 
 Abrir dashboard y correlacionar el identificador de ejecución.
