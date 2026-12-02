@@ -1,0 +1,51 @@
+name: Azure Cloud Lab validation
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/azure-cloud-lab-session']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build AppHost and API
+        run: dotnet build src/TaskForge.AppHost -c Release
+      - name: Dependency audit (no live calls)
+        run: dotnet list src/TaskForge.Api package --vulnerable --include-transitive
+      - name: Offline API acceptance
+        env:
+          TASKFORGE_MODE: offline
+        run: |
+          dotnet run --project src/TaskForge.Api -c Release --no-build --no-launch-profile -- --urls http://127.0.0.1:5080 > /tmp/taskforge.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/taskforge.log' EXIT
+          python scripts/smoke-taskforge-ai.py
+  slides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: presentation/azure-cloud-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-cloud-lab-slides
+          path: presentation/azure-cloud-lab/dist/
+          if-no-files-found: error
