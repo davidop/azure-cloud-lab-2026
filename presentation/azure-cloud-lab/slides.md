@@ -435,7 +435,7 @@ layout: default
 title: "Reproducir la aplicación offline"
 ---
 
-<div class="acl-page"><header class="acl-header"><div class="acl-kicker">APÉNDICE · REPRODUCCIÓN</div><h1>Reproducir la aplicación offline</h1></header><div class="acl-body "><p class="acl-intro">Modo determinista, sin llamadas a modelos.</p><pre class="acl-code"><code>git clone https://github.com/davidop/azure-cloud-lab-2026.git
+<div class="acl-page"><header class="acl-header"><div class="acl-kicker">APÉNDICE · REPRODUCCIÓN</div><h1>Reproducir la aplicación offline</h1></header><div class="acl-body "><p class="acl-intro">Modo determinista, sin llamadas a modelos. Antes de iniciar, configurar ACL_ENABLE_LIVE=false y TASKFORGE_MODE=offline en el entorno.</p><pre class="acl-code"><code>git clone https://github.com/davidop/azure-cloud-lab-2026.git
 cd azure-cloud-lab-2026
 npm run demo:install
 dotnet run --project src/TaskForge.AppHost
@@ -443,7 +443,7 @@ dotnet run --project src/TaskForge.AppHost
 dotnet run --project src/TaskForge.Api</code></pre><div class="acl-callout">El modo offline no es inferencia MAF real; MCP y A2A pueden ejecutarse con AppHost.</div></div><footer class="acl-footer"><span>Azure Cloud Lab 2026</span><a href="https://www.azurecloudlab.net" target="_blank" rel="noopener noreferrer">www.azurecloudlab.net</a><span>37</span></footer></div>
 
 <!--
-Requisitos .NET 10 SDK. Abrir la URL que muestra Aspire. Mantener TASKFORGE_MODE=offline.
+Requisitos .NET 10 SDK. Abrir la URL que muestra Aspire. ACL_ENABLE_LIVE=false desactiva el modo live en AppHost; TASKFORGE_MODE=offline mantiene offline la API sin AppHost.
 Requisitos: .NET 10 SDK y Node.js 22+. Instala dependencias y compila Slidev local antes de arrancar AppHost. Abrir http://127.0.0.1:5090.
 -->
 
