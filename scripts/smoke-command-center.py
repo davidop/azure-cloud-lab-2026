@@ -1,5 +1,6 @@
 """End-to-end integration: actual AppHost + Vite + Slidev + shared Playwright."""
 import json
+from pathlib import Path
 import time
 import urllib.request
 import urllib.error
@@ -22,11 +23,21 @@ def poll(fn, seconds):
 def readiness():
     _,body=get(base+"/api/resources")
     resources={x["name"]:x for x in json.loads(body)["resources"]}
+    assert set(resources)=={"gsd","speckit","slides","api","protocols","omniroute","ollama"}
     for name in ("gsd","speckit","slides","api","protocols"):
         assert resources[name]["status"]=="reachable", (name,resources[name]["status"])
     return resources
 
 resources=poll(readiness,150)
+print('Resource probes:', json.dumps(resources))
+assert resources['omniroute']['url']=='http://localhost:20128'
+assert resources['ollama']['url']=='http://localhost:11434'
+# External health is observational, not a requirement for offline readiness.
+for asset in ('banner.jpeg','feedback-code.png'):
+    original=Path(__file__).resolve().parents[1]/'presentation'/'azure-cloud-lab'/'public'/'sessionize'/asset
+    served=get(resources['slides']['url']+'/sessionize/'+asset)[1]
+    assert served==original.read_bytes(), f"Local slide asset differs from committed original: {asset}"
+print("Official banner and QR served byte-for-byte.")
 assert get(base)[0]==200
 assert b"SDD Comparison Lab" in get(base)[1]
 assert json.loads(get(resources["api"]["url"]+"/health")[1])["mode"]=="offline"

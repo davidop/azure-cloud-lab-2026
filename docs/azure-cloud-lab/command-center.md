@@ -23,6 +23,8 @@ Open http://127.0.0.1:5090. Aspire Dashboard URL and authentication token are in
 | acceptance-tests | Explicit-start Playwright comparison; separate run from the panel |
 | demo-control-center | Local dashboard (5090) and same suite on demand |
 
+The install command prebuilds the local Slidev SPA separately from the GitHub Pages build. After editing slides, rebuild with `npm run build:local --prefix presentation/azure-cloud-lab` before restarting. Aspire serves the prebuilt SPA through local Vite preview, not the development server. Offline CI checks the actual local deck and comparison UI; external references are observed only.
+
 Ports 5174, 5175, 3030 and 5090 must be free. Do not expose these services to the LAN/public web. If a port is occupied, stop the conflicting demo process rather than silently switching endpoints. The comparison uses fresh browser contexts and reports actual passed/failed/flaky/skipped counts and duration; no universal method ranking. Results are in memory for the current panel process. The optional screenshot test is skipped by default.
 
 ## Live vs offline

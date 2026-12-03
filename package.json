@@ -15,7 +15,7 @@
     "test:gsd": "npm --prefix workspaces/david-gsd test",
     "test:speckit": "npm --prefix workspaces/jorge-speckit test",
     "test:e2e": "npm --prefix evaluation test",
-    "demo:install": "npm ci --prefix workspaces/david-gsd && npm ci --prefix workspaces/jorge-speckit && npm ci --prefix evaluation && npm install --prefix presentation/azure-cloud-lab --no-audit --no-fund && npm --prefix evaluation exec -- playwright install chromium",
+    "demo:install": "npm ci --prefix workspaces/david-gsd && npm ci --prefix workspaces/jorge-speckit && npm ci --prefix evaluation && npm install --prefix presentation/azure-cloud-lab --no-audit --no-fund && npm run build:local --prefix presentation/azure-cloud-lab && npm --prefix evaluation exec -- playwright install chromium",
     "demo:compare": "node scripts/compare-sdd.mjs"
   }
 }

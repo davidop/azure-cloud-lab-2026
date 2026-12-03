@@ -111,6 +111,8 @@ jobs:
           npm ci --prefix evaluation --no-audit --no-fund
           npm install --prefix presentation/azure-cloud-lab --no-audit --no-fund
           npm --prefix evaluation exec -- playwright install --with-deps chromium
+      - name: Build local Slidev SPA
+        run: npm run build:local --prefix presentation/azure-cloud-lab
       - name: Build AppHost
         run: dotnet build src/TaskForge.AppHost -c Release -warnaserror:NU1903,NU1904
       - name: Start actual AppHost and test Command Center
@@ -124,6 +126,7 @@ jobs:
           host=$!
           trap 'kill "$host" 2>/dev/null || true' EXIT
           python scripts/smoke-command-center.py
+          node scripts/smoke-command-center-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
