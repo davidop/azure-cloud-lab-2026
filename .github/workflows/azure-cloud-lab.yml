@@ -118,6 +118,7 @@ jobs:
           ACL_ENABLE_LIVE: 'false'
           TASKFORGE_MODE: offline
           BROWSER: none
+          TMPDIR: ${{ runner.temp }}
         run: |
           dotnet run --project src/TaskForge.AppHost -c Release --no-build --launch-profile http > /tmp/acl-apphost.log 2>&1 &
           host=$!
@@ -128,4 +129,10 @@ jobs:
         with:
           name: command-center-apphost-log
           path: /tmp/acl-apphost.log
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: command-center-comparison-diagnostics
+          path: ${{ runner.temp }}/acl-tests-*
           if-no-files-found: ignore
