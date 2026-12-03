@@ -44,3 +44,10 @@
 .slidev-layout .acl-cover-caption h1{font-size:20px}
 .slidev-layout .acl-cover-caption p{font-size:12px;line-height:1.2;margin:0}
 @media (prefers-reduced-motion:reduce){.slidev-layout *{animation:none!important;transition:none!important}}
+.slidev-layout .acl-lane{border:1px solid #7298bd;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;background:rgba(8,20,41,.75);min-width:0}
+.slidev-layout .acl-lane h2{color:#7ed9ff;font-size:16px;margin:0 0 2px;font-weight:700}
+.slidev-layout .acl-lane .acl-node{padding:6px 5px}
+.slidev-layout .acl-lane .acl-node strong{font-size:13px}
+.slidev-layout .acl-lane .acl-node small{font-size:11px}
+.slidev-layout .acl-lane .acl-arrow{font-size:12px;line-height:13px}
+.slidev-layout .acl-lane .acl-right{margin-left:50%;width:50%;box-sizing:border-box}
