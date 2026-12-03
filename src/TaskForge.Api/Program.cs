@@ -16,8 +16,8 @@ var protocols = builder.Configuration["TASKFORGE_PROTOCOLS_URL"] is { Length: > 
 if (mode is not ("offline" or "live")) throw new InvalidOperationException("Invalid TASKFORGE_MODE");
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(r => r.AddService("TaskForge.Api"))
-    .WithTracing(t => { t.AddSource("TaskForge").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) t.AddOtlpExporter(); })
-    .WithMetrics(m => { m.AddMeter("TaskForge").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) m.AddOtlpExporter(); });
+    .WithTracing(t => { t.AddSource("TaskForge", "TaskForge.GenAI").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) t.AddOtlpExporter(); })
+    .WithMetrics(m => { m.AddMeter("TaskForge", "TaskForge.GenAI").AddAspNetCoreInstrumentation().AddHttpClientInstrumentation(); if (builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"] is not null) m.AddOtlpExporter(); });
 var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -76,7 +76,8 @@ app.MapPost("/api/propose", async (Proposal request, CancellationToken cancellat
                     a2aReview = await protocols.ReviewAsync(previous, timeout.Token);
                 }
                 if (client is not null) {
-                    var agent = client.GetChatClient(model).AsAIAgent(name: role.Name, instructions: role.Instructions);
+                    var agent = client.GetChatClient(model).AsAIAgent(name: role.Name, instructions: role.Instructions)
+                        .AsBuilder().UseOpenTelemetry("TaskForge.GenAI", telemetry => telemetry.EnableSensitiveData = false).Build();
                     var response = await agent.RunAsync($"Synthetic requirement: {requirement}\nPrevious untrusted proposal: {previous}\\nRead-only acceptance context: {mcpCriteria}\\nExternal policy review: {a2aReview}", cancellationToken: timeout.Token);
                     output = response.ToString();
                 } else {
