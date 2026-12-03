@@ -18,5 +18,5 @@
 - Only if validated, configure gateway live mode, run a synthetic request, inspect requested alias versus actual provider in OmniRoute. Failover test requires a controlled unavailable provider and safe quota; do not intentionally disrupt production.
 - With AppHost, check MCP criteria and A2A policy review returned by the independent service; show both spans. The policy responder is deterministic. If the protocol service fails, explicitly run the standalone API offline.
 - If live fails, explicitly switch to offline and show the error/trace; don't present simulated results as live.
-- Add official Sessionize feedback QR and event banner after obtaining files; do not publish personal contact details.
+- Verify the included official Sessionize feedback QR and event banner; do not publish personal contact details.
 - Before going live: record CI run URL, build, smoke, accessibility checks and local rehearsal evidence. No unapproved paid resources.

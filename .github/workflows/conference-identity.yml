@@ -1,0 +1,25 @@
+name: Conference identity
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  branding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked text and paths for obsolete branding
+        shell: bash
+        run: |
+          set -euo pipefail
+          term="taja""mar"
+          if git grep -Iil -e "$term" -- . ':!LICENSE' ':!**/LICENSE' ':!**/LICENSE.*'; then
+            echo "Obsolete conference identity in tracked text"; exit 1
+          fi
+          if git ls-files | grep -i "$term"; then
+            echo "Obsolete conference identity in tracked paths"; exit 1
+          fi
+          echo "Conference identity check passed (legal notices excluded)."

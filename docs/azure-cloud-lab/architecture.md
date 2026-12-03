@@ -7,7 +7,7 @@ Two different planes:
 Aspire AppHost coordinates the API and independent TaskForge.Protocols service locally; OpenTelemetry exports via OTLP when configured. The local UI renders proposals, not side effects. No public live endpoint or credentials. Offline is a deliberately deterministic adapter.
 
 ## Implementation and gaps
-- Source baseline imported from 35179fcddb7a26581dc0e959f679a846972f5356; original tests and historical reports are not new test results.
+- SDD comparison and agentic runtime have separate validation evidence; historical tests are not live inference results.
 - MAF package 1.28.0; Aspire 13.6.5; OpenTelemetry 1.21.0. Build and dependency audit required.
 - Current sequence is explicit C# orchestration of three MAF agents, not a claim that it uses the native MAF workflow graph.
 - Model alias reflects the requested routing policy, not proof of the actual provider. Use the OmniRoute dashboard/logs for actual provider and fallback evidence.

@@ -1,6 +1,6 @@
 ---
 theme: default
-title: "AI-native by design"
+title: "AI-native by design: SDD, multi-agente y routing multi-modelo en .NET"
 colorSchema: dark
 layout: cover
 ---
@@ -31,7 +31,7 @@ layout: center
 
 ## Jorge Fernández Sánchez
 
-Technical Lead · Devoteam
+Technical Lead
 
 Microsoft MVP
 
@@ -45,7 +45,7 @@ Microsoft MVP
 
 ## David Oliva Paredes
 
-Cloud Solution Architect · knowmad mood
+Cloud Solution Architect & Technical Lead
 
 Microsoft MVP · Developer Technologies
 
@@ -57,7 +57,7 @@ Azure, cloud-native, DevOps y arquitectura de IA.
 
 </div>
 
-<!-- Speaker content sourced from public speaker profiles and LinkedIn company listings. Official template and portrait assets pending. -->
+<!-- Speaker content sourced from public speaker profiles and LinkedIn company listings. Speaker references included; official event banner and feedback assets included. -->
 
 ---
 
@@ -80,7 +80,7 @@ Azure, cloud-native, DevOps y arquitectura de IA.
 | Jorge | David |
 | Mismo contrato TaskForge | Mismo contrato TaskForge |
 
-Evidencias históricas: código y Playwright compartidos en Game of Prompts. No son resultados de esta nueva versión.
+Evidencias de la comparación SDD: código y pruebas Playwright compartidos. No acreditan inferencia real.
 
 ---
 
