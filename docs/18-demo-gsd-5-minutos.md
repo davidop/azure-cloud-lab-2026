@@ -7,8 +7,8 @@
 Desde PowerShell, con Node.js y Git instalados:
 
 ```powershell
-git clone https://github.com/davidop/tajamar-game-of-prompts.git
-cd tajamar-game-of-prompts
+git clone https://github.com/davidop/azure-cloud-lab-2026.git
+cd azure-cloud-lab-2026
 npm ci --prefix workspaces/david-gsd
 npm --prefix workspaces/david-gsd run dev
 ```
@@ -18,7 +18,7 @@ Abrir http://127.0.0.1:5173 y dejar estas pestañas listas:
 1. [Documento funcional](02-documento-funcional.md)
 2. [Roadmap GSD](../workspaces/david-gsd/.planning/ROADMAP.md)
 3. [Auditoría v1.0](../workspaces/david-gsd/.planning/milestones/v1.0-MILESTONE-AUDIT.md)
-4. [GitHub Actions](https://github.com/davidop/tajamar-game-of-prompts/actions/workflows/quality.yml)
+4. [GitHub Actions](https://github.com/davidop/azure-cloud-lab-2026/actions/workflows/quality.yml)
 
 ## Guion cronometrado
 

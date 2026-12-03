@@ -7,8 +7,8 @@
 ## A. Preparar el entorno (fuera del reloj)
 
 ```powershell
-git clone https://github.com/davidop/tajamar-game-of-prompts.git
-cd tajamar-game-of-prompts
+git clone https://github.com/davidop/azure-cloud-lab-2026.git
+cd azure-cloud-lab-2026
 npm run check
 npm run doctor
 git config --get user.name

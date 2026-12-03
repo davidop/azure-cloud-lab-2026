@@ -6,15 +6,14 @@ Jorge Fernández Sánchez y David Oliva Paredes.
 
 > Intent → Spec → Agents → Models → Distributed App → Observability → Production
 
-TaskForge AI amplía Game of Prompts (Tajamar) desde dos implementaciones SDD de un gestor de tareas hasta una aplicación agentic. El original y su historial se preservan; sus evidencias no constituyen resultados de la nueva demo.
+TaskForge AI reúne dos implementaciones SDD de un gestor de tareas y una aplicación agentic distribuida en .NET. Las evidencias de la comparación SDD no demuestran inferencia real.
 
 ## Empezar
 
-- [Presentación Slidev](presentation/azure-cloud-lab/slides.md) · [Guion de 60 minutos](docs/azure-cloud-lab/runbook.md)
+- [Presentación online](https://davidop.github.io/azure-cloud-lab-2026/) · [Presentación Slidev](presentation/azure-cloud-lab/slides.md) · [Guion de 60 minutos](docs/azure-cloud-lab/runbook.md)
 - [Especificación incremental](specs/taskforge-ai/spec.md) · [Arquitectura y estado](docs/azure-cloud-lab/architecture.md)
 - [TaskForge AI API](src/TaskForge.Api/) · [Aspire AppHost](src/TaskForge.AppHost/)
 - [PRD original](docs/02-documento-funcional.md) · [Spec Kit](workspaces/jorge-speckit/) · [GSD Core](workspaces/david-gsd/) · [Pruebas originales](evaluation/)
-- [Fuente original y atribución](https://github.com/davidop/tajamar-game-of-prompts/tree/35179fcddb7a26581dc0e959f679a846972f5356)
 
 ## Ejecutar la demo local
 
@@ -39,11 +38,11 @@ npm run dev
 
 ## Estado y límites
 
-PR #1 integrada y validada: compilación, API offline, MCP/A2A real por loopback, Slidev y pruebas heredadas. [Evidencias](docs/azure-cloud-lab/validation.md). Pendientes: ensayo real de AppHost, configuración real de proveedores, failover real, publicación de Pages y despliegue cloud: pendientes. Sin consumo cloud autorizado.
+PR #1 integrada y validada: compilación, API offline, MCP/A2A real por loopback, Slidev y pruebas heredadas. [Evidencias](docs/azure-cloud-lab/validation.md). Pendientes: ensayo real de AppHost, configuración real de proveedores, failover real, despliegue cloud: pendientes. GitHub Pages ya está publicado. Sin consumo cloud autorizado.
 
 MIT; conserva la licencia y atribuciones del proyecto original.
 
-## Evidencias históricas de Tajamar (no de la nueva demo)
+## Evidencias de la comparación SDD (no de la inferencia)
 
 ![GSD Core TaskForge screenshot](assets/screenshots/gsd-core.png)
 

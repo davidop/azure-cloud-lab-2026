@@ -1,4 +1,4 @@
-param([string]$Owner = 'davidop', [string]$Repo = 'tajamar-game-of-prompts')
+param([string]$Owner = 'davidop', [string]$Repo = 'azure-cloud-lab-2026')
 $ErrorActionPreference = 'Stop'
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
   throw 'Instala GitHub CLI (https://cli.github.com/) y ejecuta gh auth login.'
@@ -12,7 +12,7 @@ Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..'))
 if ($LASTEXITCODE -ne 0) {
   & git init -b main
   & git add .
-  & git commit -m 'chore: initialize Tajamar SDD workshop'
+  & git commit -m 'chore: initialize Azure Cloud Lab SDD workshop'
 }
 & gh repo create "$Owner/$Repo" --public --source=. --remote=origin --push
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo publicar el repositorio; revisa la salida de GitHub CLI.' }
