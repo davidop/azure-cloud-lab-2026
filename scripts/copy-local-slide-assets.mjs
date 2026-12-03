@@ -5,5 +5,5 @@ const deck=fileURLToPath(new URL('../presentation/azure-cloud-lab/',import.meta.
 const dest=resolve(deck,'dist-local','sessionize');
 if(!existsSync(resolve(deck,'dist-local','index.html')))throw Error('Missing local Slidev build');
 mkdirSync(dest,{recursive:true});
-for(const asset of ['banner.jpeg','feedback-code.png'])copyFileSync(resolve(deck,'public','sessionize',asset),resolve(dest,asset));
+for(const asset of ['banner.jpeg','feedback-code.png','repository-qr.png'])copyFileSync(resolve(deck,'public','sessionize',asset),resolve(dest,asset));
 console.log('Copied original Sessionize assets into local Slidev build.');

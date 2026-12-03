@@ -1,0 +1,3 @@
+# Definitive conference deck
+
+Source: user-provided `AzureCloudLab2026_AI-native-by-design.pptx`, 39 slides (28 main + 11 appendix). The Slidev version uses native editable HTML/Markdown, original slide order and speaker notes. The official banner and feedback QR are reused, the repository QR is extracted from the source, and the blurred background is a compressed derivative of the official master. Portraits use the corresponding crops of the official banner; PowerPoint layout geometry, fonts and effects are adapted to the web, not pixel-identical. Updated slides 11, 14, 22, 25, 26, 37 and 38 to reflect verified CI and the current AppHost. No claim of live model inference. See https://github.com/davidop/azure-cloud-lab-2026/actions/runs/47198596218.
