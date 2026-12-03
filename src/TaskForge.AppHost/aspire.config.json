@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "TaskForge.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.0"
+  }
+}
