@@ -11,6 +11,12 @@ try {
  });
  await page.goto('http://127.0.0.1:3030/',{waitUntil:'domcontentloaded'});
  await page.getByText('AI-native by design',{exact:true}).first().waitFor({timeout:30000});
+ await page.evaluate(async () => {
+   for(const name of ['banner.jpeg','feedback-code.png']){
+     const image=new Image();image.src='/sessionize/'+name;await image.decode();
+     if(!image.naturalWidth||!image.naturalHeight)throw Error('Image did not decode: '+name);
+   }
+ });
  await page.goto('http://127.0.0.1:5090/',{waitUntil:'domcontentloaded'});
  await page.getByRole('heading',{name:'SDD Comparison Lab'}).waitFor();
  await page.getByRole('row').filter({hasText:'GSD Core'}).filter({hasText:'passed'}).waitFor({timeout:15000});

@@ -1,5 +1,6 @@
 """End-to-end integration: actual AppHost + Vite + Slidev + shared Playwright."""
 import json
+from pathlib import Path
 import time
 import urllib.request
 import urllib.error
@@ -32,8 +33,11 @@ print('Resource probes:', json.dumps(resources))
 assert resources['omniroute']['url']=='http://localhost:20128'
 assert resources['ollama']['url']=='http://localhost:11434'
 # External health is observational, not a requirement for offline readiness.
-assert get(resources['slides']['url']+'/sessionize/banner.jpeg')[1].startswith(b'\xff\xd8')
-assert get(resources['slides']['url']+'/sessionize/feedback-code.png')[1].startswith(b'\x89PNG')
+for asset in ('banner.jpeg','feedback-code.png'):
+    original=Path(__file__).resolve().parents[1]/'presentation'/'azure-cloud-lab'/'public'/'sessionize'/asset
+    served=get(resources['slides']['url']+'/sessionize/'+asset)[1]
+    assert served==original.read_bytes(), f"Local slide asset differs from committed original: {asset}"
+print("Official banner and QR served byte-for-byte.")
 assert get(base)[0]==200
 assert b"SDD Comparison Lab" in get(base)[1]
 assert json.loads(get(resources["api"]["url"]+"/health")[1])["mode"]=="offline"

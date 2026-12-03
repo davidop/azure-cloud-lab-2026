@@ -39,3 +39,5 @@ Environment: Linux x64 sandbox, .NET SDK 11.0.100, Aspire 13.6.5. This is a loca
 ## P0 stabilization
 
 [Main CI 47192908500](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/47192908500) compiled the AppHost, passed runtime and Slidev builds, but failed local Slidev readiness. Serve a prebuilt local SPA using the Vite version resolved by Slidev. CI must render the deck and validate both actual comparison reports; no live provider calls. External references may be unavailable in offline CI. Do not mark the rehearsal issue resolved until presenter-host evidence is recorded.
+
+[PR CI 47197974063](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/47197974063) confirmed simultaneous readiness of GSD, Spec Kit, Slidev, API and Protocols; external references were correctly reported unavailable. The additional banner check failed. Copy committed Sessionize assets explicitly to the local build and validate exact bytes plus browser image decoding rather than assuming a file signature. End-to-end comparison remains pending on the corrected commit.
