@@ -15,6 +15,17 @@ TaskForge AI reúne dos implementaciones SDD de un gestor de tareas y una aplica
 - [TaskForge AI API](src/TaskForge.Api/) · [Aspire AppHost](src/TaskForge.AppHost/)
 - [PRD original](docs/02-documento-funcional.md) · [Spec Kit](workspaces/jorge-speckit/) · [GSD Core](workspaces/david-gsd/) · [Pruebas originales](evaluation/)
 
+## Aspire Command Center (demo completa)
+
+Desde la raíz, con .NET 10 SDK y Node.js 22+:
+
+```powershell
+npm run demo:install
+dotnet run --project src/TaskForge.AppHost
+```
+
+Abre [Command Center](http://127.0.0.1:5090) y el enlace del dashboard de Aspire que muestra la consola. Incluye GSD (5174), Spec Kit (5175), Slidev (3030), API y Protocols, acceso externo a OmniRoute/Ollama y comparación Playwright bajo demanda. No inicia servidores de modelos ni llama a proveedores. Consulta [operación y evidencias](docs/azure-cloud-lab/command-center.md).
+
 ## Ejecutar la demo local
 
 Requisitos: .NET 10 SDK, Node.js 22+ para Slidev y las aplicaciones originales. No se requieren credenciales para el modo offline.
