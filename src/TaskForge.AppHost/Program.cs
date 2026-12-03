@@ -4,6 +4,7 @@ var protocols = builder.AddProject<Projects.TaskForge_Protocols>("taskforge-prot
 var api = builder.AddProject<Projects.TaskForge_Api>("taskforge-api", "http")
     .WithReference(protocols).WaitFor(protocols)
     .WithEnvironment("TASKFORGE_PROTOCOLS_URL", protocols.GetEndpoint("http"))
+    .WithEnvironment("TASKFORGE_MODE", builder.Configuration["ACL_ENABLE_LIVE"] == "true" ? "live" : "offline")
     .WithHttpHealthCheck("/health");
 
 // Only local development resources. Install dependencies before launching; no automatic inference.

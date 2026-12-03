@@ -11,11 +11,11 @@
 | 55–60 | Trade-offs, links, feedback QR, questions | Both |
 
 ## Rehearsal checklist
-- Start Slidev and browser; ensure font legibility and keyboard navigation. Original HTML remains historical.
-- Start both original apps separately (same default port 5173), use screenshots or distinct ports.
+- Run npm run demo:install before the rehearsal, then start AppHost. Open Command Center at http://127.0.0.1:5090 and the authenticated Aspire Dashboard URL from the terminal.
+- Open GSD and Spec Kit from Command Center (5174/5175), then run the same Playwright contract on both. Show the real results and open their specification artifacts. Slidev runs at 3030.
 - Start Aspire and open API endpoint; submit a synthetic requirement such as "Organizar la entrega de un proyecto .NET con pruebas y documentación".
 - Show three distinct role spans, status and elapsed time. Offline baseline is explicitly labeled.
-- Only if validated, configure gateway live mode, run a synthetic request, inspect requested alias versus actual provider in OmniRoute. Failover test requires a controlled unavailable provider and safe quota; do not intentionally disrupt production.
+- Only if validated, configure gateway live mode with ACL_ENABLE_LIVE=true for AppHost, run a synthetic request, inspect requested alias versus actual provider in OmniRoute. Failover test requires a controlled unavailable provider and safe quota; do not intentionally disrupt production.
 - With AppHost, check MCP criteria and A2A policy review returned by the independent service; show both spans. The policy responder is deterministic. If the protocol service fails, explicitly run the standalone API offline.
 - If live fails, explicitly switch to offline and show the error/trace; don't present simulated results as live.
 - Verify the included official Sessionize feedback QR and event banner; do not publish personal contact details.
