@@ -1,0 +1,19 @@
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(new URL('../evaluation/package.json',import.meta.url));
+const { chromium } = require('@playwright/test');
+const browser=await chromium.launch({headless:true});
+try {
+ const page=await browser.newPage();
+ await page.route('**/*',route=>{
+   const u=new URL(route.request().url());
+   return ['127.0.0.1','localhost','[::1]'].includes(u.hostname)||['data:','blob:'].includes(u.protocol)?route.continue():route.abort();
+ });
+ await page.goto('http://127.0.0.1:3030/',{waitUntil:'domcontentloaded'});
+ await page.getByText('AI-native by design',{exact:true}).first().waitFor({timeout:30000});
+ await page.goto('http://127.0.0.1:5090/',{waitUntil:'domcontentloaded'});
+ await page.getByRole('heading',{name:'SDD Comparison Lab'}).waitFor();
+ await page.getByRole('row').filter({hasText:'GSD Core'}).filter({hasText:'passed'}).waitFor({timeout:15000});
+ await page.getByRole('row').filter({hasText:'GitHub Spec Kit'}).filter({hasText:'passed'}).waitFor({timeout:15000});
+ console.log('Chromium rendered local Slidev and both measured comparison results in Command Center.');
+} finally { await browser.close(); }

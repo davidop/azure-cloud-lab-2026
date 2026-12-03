@@ -15,6 +15,14 @@ Commit b78a1b559c901fbc8b2de96efe351ca02ed05ce5 adds independent local service a
 
 Actual Aspire dashboard rehearsal and trace inspection; inspect dependency audit output; manual accessibility testing; configure authorized model aliases on a trusted OmniRoute gateway and test live routing/fallback. No secrets or paid cloud calls in CI. Official event banner and Sessionize feedback QR are included and published.
 
+## Security and protocol remediation
+
+[CI 46937521792](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46937521792) detected two C# SDK signature errors and Aspire 13.6.4 security advisories. Corrected signatures and pinned 13.6.5 per [GHSA-4g86-54fm-h9h8](https://github.com/advisories/GHSA-4g86-54fm-h9h8) and [GHSA-f7vh-h5g3-7jrh](https://github.com/advisories/GHSA-f7vh-h5g3-7jrh). Treat NU1903/NU1904 as build errors. Revalidation required.
+
+## PR #1 verified and merged
+
+Commit 0a1727fb9fd3ea6e2b9581344cbea434219b7e4b: [runtime and Slidev](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941957), [legacy quality](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941926), [accessibility baseline](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941948) successful. Logs explicitly confirm MCP and A2A loopback calls and no vulnerable NuGet packages detected for API, Protocols and AppHost. No live model inference. Merge commit 7293e8f876d7a822c9e8cbfac10100aefd5a0e01.
+
 ## Rehearsal status — 2026-12-03
 
 Environment: Linux x64 sandbox, .NET SDK 11.0.100, Aspire 13.6.5. This is a local validation environment, not the selected presenter execution host.
@@ -27,10 +35,7 @@ Environment: Linux x64 sandbox, .NET SDK 11.0.100, Aspire 13.6.5. This is a loca
 
 **Release gate:** do not represent the live route/fallback, Aspire dashboard traces, or accessibility rehearsal as complete until an authorized operator records redacted evidence per the [runbook](runbook.md). Do not attach secrets or private traces.
 
-## Security and protocol remediation
 
-[CI 46937521792](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46937521792) detected two C# SDK signature errors and Aspire 13.6.4 security advisories. Corrected signatures and pinned 13.6.5 per [GHSA-4g86-54fm-h9h8](https://github.com/advisories/GHSA-4g86-54fm-h9h8) and [GHSA-f7vh-h5g3-7jrh](https://github.com/advisories/GHSA-f7vh-h5g3-7jrh). Treat NU1903/NU1904 as build errors. Revalidation required.
+## P0 stabilization
 
-## PR #1 verified and merged
-
-Commit 0a1727fb9fd3ea6e2b9581344cbea434219b7e4b: [runtime and Slidev](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941957), [legacy quality](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941926), [accessibility baseline](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46938941948) successful. Logs explicitly confirm MCP and A2A loopback calls and no vulnerable NuGet packages detected for API, Protocols and AppHost. No live model inference. Merge commit 7293e8f876d7a822c9e8cbfac10100aefd5a0e01.
+[Main CI 47192908500](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/47192908500) compiled the AppHost, passed runtime and Slidev builds, but failed local Slidev readiness. Serve a prebuilt local SPA using the Vite version resolved by Slidev. CI must render the deck and validate both actual comparison reports; no live provider calls. External references may be unavailable in offline CI. Do not mark the rehearsal issue resolved until presenter-host evidence is recorded.

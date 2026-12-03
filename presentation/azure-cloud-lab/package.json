@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "slidev --port 3030",
-    "build": "slidev build --base /azure-cloud-lab-2026/"
+    "build": "slidev build --base /azure-cloud-lab-2026/",
+    "build:local": "slidev build --base / --out dist-local"
   },
   "dependencies": {
     "@slidev/cli": "52.11.3",
