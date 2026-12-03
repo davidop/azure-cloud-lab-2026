@@ -1,8 +1,8 @@
 {
-  "name": "tajamar-game-of-prompts",
+  "name": "azure-cloud-lab-2026",
   "version": "1.0.0",
   "private": true,
-  "description": "Sesión demostrativa de 120 min: Spec Kit vs GSD Core con GitHub Copilot CLI",
+  "description": "Azure Cloud Lab 2026: SDD, multi-agent and multi-model routing in .NET",
   "type": "module",
   "engines": {
     "node": ">=22"
