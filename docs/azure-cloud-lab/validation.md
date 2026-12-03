@@ -15,6 +15,18 @@ Commit b78a1b559c901fbc8b2de96efe351ca02ed05ce5 adds independent local service a
 
 Actual Aspire dashboard rehearsal and trace inspection; inspect dependency audit output; manual accessibility testing; configure authorized model aliases on a trusted OmniRoute gateway and test live routing/fallback. No secrets or paid cloud calls in CI. Official event banner and Sessionize feedback QR are included and published.
 
+## Rehearsal status — 2026-12-03
+
+Environment: Linux x64 sandbox, .NET SDK 11.0.100, Aspire 13.6.5. This is a local validation environment, not the selected presenter execution host.
+
+- `dotnet build src/TaskForge.AppHost -c Release -warnaserror:NU1903,NU1904`: passed; emitted warning ASPIRE010 because `AspireUseCliBundle=false`.
+- `EXPECT_PROTOCOLS=1 python scripts/smoke-taskforge-ai.py` against local API and protocol services: passed. Confirmed offline API, MCP acceptance-criteria tool, and A2A policy response over loopback. This is not live inference or Aspire dashboard trace evidence.
+- Aspire AppHost startup was attempted with offline mode. DCP started, but the process did not reach a ready AppHost/dashboard state during the attempt; dashboard startup and distributed trace inspection remain unverified.
+- No live OmniRoute request or fallback test was run. No presenter-host approval, provider entitlement, gateway quota, or cost cap was available to verify. The configured `ollama-local` combos and `acl-zero-*` aliases are a local-only candidate, not confirmed actual routes.
+- Official banner and Sessionize QR files are present; slide source supplies text alternatives and a direct feedback link. Keyboard, screen-reader, zoom, contrast, reduced-motion, and live slide-navigation rehearsal were not performed.
+
+**Release gate:** do not represent the live route/fallback, Aspire dashboard traces, or accessibility rehearsal as complete until an authorized operator records redacted evidence per the [runbook](runbook.md). Do not attach secrets or private traces.
+
 ## Security and protocol remediation
 
 [CI 46937521792](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/46937521792) detected two C# SDK signature errors and Aspire 13.6.4 security advisories. Corrected signatures and pinned 13.6.5 per [GHSA-4g86-54fm-h9h8](https://github.com/advisories/GHSA-4g86-54fm-h9h8) and [GHSA-f7vh-h5g3-7jrh](https://github.com/advisories/GHSA-f7vh-h5g3-7jrh). Treat NU1903/NU1904 as build errors. Revalidation required.
