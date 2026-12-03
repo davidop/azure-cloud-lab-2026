@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 OWNER="${1:-davidop}"
-REPO="${2:-tajamar-game-of-prompts}"
+REPO="${2:-azure-cloud-lab-2026}"
 if ! command -v gh >/dev/null 2>&1; then
   echo 'Instala GitHub CLI (https://cli.github.com/) y ejecuta gh auth login.' >&2
   exit 1
@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git init -b main
   git add .
-  git commit -m 'chore: initialize Tajamar SDD workshop'
+  git commit -m 'chore: initialize Azure Cloud Lab SDD workshop'
 fi
 gh repo create "$OWNER/$REPO" --public --source=. --remote=origin --push
 printf 'Publicación terminada: https://github.com/%s/%s\n' "$OWNER" "$REPO"

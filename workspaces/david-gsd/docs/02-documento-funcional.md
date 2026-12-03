@@ -1,6 +1,6 @@
 # PRD 1.0 — TASKFORGE
 
-**Documento funcional común.** Fecha de referencia: taller Tajamar 2026. Versión bloqueada 1.0.
+**Documento funcional común.** Fecha de referencia: taller Azure Cloud Lab 2026. Versión bloqueada 1.0.
 
 ## 1. Contexto y objetivo
 TaskForge es una aplicación web personal para que un estudiante organice sus tareas cotidianas. Se busca un MVP utilizable que no requiera cuenta, servidor ni servicios de terceros. La aplicación debe funcionar en navegador moderno y recordar los datos aunque se cierre o recargue la pestaña.

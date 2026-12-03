@@ -13,7 +13,7 @@ Commit b78a1b559c901fbc8b2de96efe351ca02ed05ce5 adds independent local service a
 
 ## Still required
 
-Actual Aspire dashboard rehearsal and trace inspection; inspect dependency audit output; manual accessibility testing; configure authorized model aliases on a trusted OmniRoute gateway and test live routing/fallback. No secrets or paid cloud calls in CI. Official event banner and Sessionize feedback QR not yet supplied.
+Actual Aspire dashboard rehearsal and trace inspection; inspect dependency audit output; manual accessibility testing; configure authorized model aliases on a trusted OmniRoute gateway and test live routing/fallback. No secrets or paid cloud calls in CI. Official event banner and Sessionize feedback QR are included and published.
 
 ## Security and protocol remediation
 

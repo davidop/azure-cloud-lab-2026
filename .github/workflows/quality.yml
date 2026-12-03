@@ -27,7 +27,7 @@ jobs:
         run: npm run build
       - name: Validate isolated demo Git roots
         run: |
-          git config --global user.name "Game of Prompts CI"
+          git config --global user.name "AI-native by design CI"
           git config --global user.email "ci@example.invalid"
           npm run demo:prepare
           test -d demos/david-gsd/.git

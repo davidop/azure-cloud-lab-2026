@@ -2,7 +2,7 @@
 
 Baseline inventory: 2026-11-29; source ref f48a40646af0222eae9c35089c32510d6c6655de.
 
-- Scope: Public Game of Prompts dashboard, presentation and educational starter.
+- Scope: Public AI-native by design dashboard, presentation and educational starter.
 - Verified inventory: `dashboard/index.html`, `presentation/index.html`
 - Initial conformance: **unknown**. No manual assistive-technology tests or browser results recorded as of proposal.
 - Priority assessment: Keyboard interaction, timer and game-state announcements, contrast, scoreboard alternatives, and reduced motion. The initial local scan does not exercise gameplay or individual workspaces.

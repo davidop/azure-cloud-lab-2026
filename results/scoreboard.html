@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game of Prompts | Marcador Tajamar</title>
+<title>AI-native by design | Marcador Azure Cloud Lab</title>
 <style>
 :root{font-family:system-ui,Segoe UI,sans-serif;color:#1a2240;background:#f5f7fc}*{box-sizing:border-box}
 body{max-width:1200px;margin:0 auto;padding:36px 20px}h1{font-size:clamp(27px,4vw,48px);margin:3px 0}
@@ -15,7 +15,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px s
 .pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}.spec{background:#e6efff;color:#2349a6}.gsd{background:#eaf8ef;color:#197a47}
 .bar{height:9px;background:#e4eaf2;border-radius:50px;overflow:hidden}.fill{height:100%;background:#5277e8}.disclaimer{color:#68758c;font-size:13px}
 </style></head><body>
-<p class="sub">TAJAMAR · LABORATORIO SDD · 120 MIN</p><h1>Game of Prompts 🛡️ ⚡</h1><p class="sub">Una especificación. Dos frameworks. Resultados medibles.</p>
+<p class="sub">AZURE CLOUD LAB · LABORATORIO SDD</p><h1>AI-native by design 🛡️ ⚡</h1><p class="sub">Una especificación. Dos frameworks. Resultados medibles.</p>
 <div class="columns"><section class="house panel"><b>🛡️ Casa Spec Kit</b><strong id="specAvg">—</strong><small id="specCount">0 participantes</small><div class="bar"><div class="fill" id="specBar" style="width:0%"></div></div></section>
 <section class="house panel"><b>⚡ Casa GSD</b><strong id="gsdAvg">—</strong><small id="gsdCount">0 participantes</small><div class="bar"><div class="fill" id="gsdBar" style="width:0%;background:#25a568"></div></div></section></div>
 <section class="panel"><h2>Añadir resultado</h2><form class="form" id="entryForm">
@@ -32,9 +32,9 @@ table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px s
 <p class="disclaimer">Las medias por casa son orientativas y no constituyen un benchmark científico. Archivo sin conexión: datos guardados localmente en este navegador.</p>
 <script>
 const keys=['functional','quality','process','change','reliability','demo'];const caps=[40,15,15,15,10,5];
-let entries=[];try{entries=JSON.parse(localStorage.getItem('tajamar-scoreboard-v1')||'[]')}catch{}
+let entries=[];try{entries=JSON.parse(localStorage.getItem('acl-scoreboard-v1')||'[]')}catch{}
 const form=document.getElementById('entryForm');
-function save(){localStorage.setItem('tajamar-scoreboard-v1',JSON.stringify(entries));render()}
+function save(){localStorage.setItem('acl-scoreboard-v1',JSON.stringify(entries));render()}
 function render(){let sorted=[...entries].sort((a,b)=>b.total-a.total);document.getElementById('board').innerHTML='';for(let [i,e] of sorted.entries()){
 let tr=document.createElement('tr');let vals=[`${i+1}`,e.name,e.house,...keys.map(k=>e[k]),e.total];for(let [j,v] of vals.entries()){
 let td=document.createElement('td'); if(j===2){let sp=document.createElement('span');sp.className='pill '+(v==='GSD'?'gsd':'spec');sp.textContent=v;td.appendChild(sp)}else td.textContent=v;tr.appendChild(td)}
@@ -44,6 +44,6 @@ document.getElementById(id+'Avg').textContent=group.length?avg.toFixed(1)+' / 10
 form.addEventListener('submit',ev=>{ev.preventDefault();let fd=new FormData(form);let values={};let total=0;for(let [i,k] of keys.entries()){let n=Number(fd.get(k));if(!Number.isFinite(n)||n<0||n>caps[i]){alert('Puntuación fuera de rango: '+k);return}values[k]=n;total+=n}
 entries.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2),name:String(fd.get('name')).trim(),house:fd.get('house'),...values,total});save();form.reset()});
 document.getElementById('reset').onclick=()=>{if(confirm('¿Borrar todos los resultados?')){entries=[];save()}};
-document.getElementById('export').onclick=()=>{let header=['name','house',...keys,'total'];let quote=s=>'"'+String(s).replaceAll('"','""')+'"';let csv=[header.join(';'),...entries.map(e=>header.map(k=>quote(e[k])).join(';')) ].join('\r\n');let blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='resultados-tajamar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+document.getElementById('export').onclick=()=>{let header=['name','house',...keys,'total'];let quote=s=>'"'+String(s).replaceAll('"','""')+'"';let csv=[header.join(';'),...entries.map(e=>header.map(k=>quote(e[k])).join(';')) ].join('\r\n');let blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='resultados-azure-cloud-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 render();
 </script></body></html>

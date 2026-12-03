@@ -40,7 +40,7 @@ Un estudiante puede añadir tareas y comprobar su progreso, y los datos persiste
 
 ## Context
 
-- Fuente: `docs/02-documento-funcional.md` (PRD 1.0 bloqueado, taller Tajamar 2026).
+- Fuente: `docs/02-documento-funcional.md` (PRD 1.0 bloqueado, taller Azure Cloud Lab 2026).
 - Existe un scaffold inicial: `package.json` (Vite ^6.3), `index.html`, `src/main.js`, `src/style.css`.
 - Los criterios de aceptación (7 historias) se ejecutarán como pruebas comparables entre alumnos vía `data-testid`.
 - Ante ambigüedad: documentar el supuesto y decidir razonablemente.

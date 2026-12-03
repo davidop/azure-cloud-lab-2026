@@ -1,4 +1,4 @@
-# Ensayo conjunto de ponentes — Game of Prompts
+# Ensayo conjunto de ponentes — AI-native by design
 
 **Formato definitivo:** sesión demostrativa de 120 minutos, no taller de alumnos.
 **Guion principal:** [16-sesion-demostrativa-120min.md](16-sesion-demostrativa-120min.md).

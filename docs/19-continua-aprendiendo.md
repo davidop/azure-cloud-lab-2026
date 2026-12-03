@@ -1,4 +1,4 @@
-# Continúa aprendiendo: Game of Prompts
+# Continúa aprendiendo: AI-native by design
 
 Este repositorio acompaña una **demostración de 120 minutos** para alumnado de Grado Superior. No es un taller obligatorio ni exige seguir los comandos durante la sesión.
 
@@ -22,8 +22,8 @@ Este repositorio acompaña una **demostración de 120 minutos** para alumnado de
 Necesitas Git y Node.js compatible con las dependencias del proyecto.
 
 ```bash
-git clone https://github.com/davidop/tajamar-game-of-prompts.git
-cd tajamar-game-of-prompts
+git clone https://github.com/davidop/azure-cloud-lab-2026.git
+cd azure-cloud-lab-2026
 npm ci --prefix workspaces/david-gsd
 npm --prefix workspaces/david-gsd test
 npm --prefix workspaces/david-gsd run build
@@ -53,7 +53,7 @@ Añade **búsqueda por texto** en el listado de tareas, sin distinguir mayúscul
 
 ## Evidencias y límites
 
-La ejecución de referencia de [GitHub Actions](https://github.com/davidop/tajamar-game-of-prompts/actions/runs/44709353375) superó cinco jobs. Ambas soluciones superaron 9/9 pruebas E2E compartidas; GSD 63/63 unitarias y Spec Kit 10/10 unitarias, **con suites de alcance distinto**. No conviertas estos recuentos en una clasificación automática.
+La ejecución de referencia de [GitHub Actions](https://github.com/davidop/azure-cloud-lab-2026/actions/runs/44709353375) superó cinco jobs. Ambas soluciones superaron 9/9 pruebas E2E compartidas; GSD 63/63 unitarias y Spec Kit 10/10 unitarias, **con suites de alcance distinto**. No conviertas estos recuentos en una clasificación automática.
 
 ## Presentación de los ponentes
 

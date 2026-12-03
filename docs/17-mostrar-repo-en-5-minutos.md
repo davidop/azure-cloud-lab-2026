@@ -6,7 +6,7 @@
 
 Abrir [README](../README.md). Decir:
 
-> Game of Prompts es una sesión demostrativa de 2 horas: mismo PRD, mismo agente (GitHub Copilot CLI), dos metodologías y dos implementaciones reales. Jorge presenta Spec Kit y David presenta GSD Core.
+> AI-native by design es una sesión demostrativa de 2 horas: mismo PRD, mismo agente (GitHub Copilot CLI), dos metodologías y dos implementaciones reales. Jorge presenta Spec Kit y David presenta GSD Core.
 
 Señalar la agenda, el badge de GitHub Actions y los accesos directos a los dos workspaces.
 
@@ -26,7 +26,7 @@ Importante: el milestone declara 19/19 requisitos y 63 tests. Son resultados doc
 
 ## 03:10–04:20 — Evidencia verificable
 
-Abrir [Quality gate](https://github.com/davidop/tajamar-game-of-prompts/actions/workflows/quality.yml). Mostrar los jobs:
+Abrir [Quality gate](https://github.com/davidop/azure-cloud-lab-2026/actions/workflows/quality.yml). Mostrar los jobs:
 
 - Kit y starter.
 - Spec Kit: unit tests + build.
@@ -51,8 +51,8 @@ Tener abiertas previamente las pestañas de README, PRD, ambas carpetas, Actions
 ## Comandos rápidos para una demo local (opcional)
 
 ```powershell
-git clone https://github.com/davidop/tajamar-game-of-prompts.git
-cd tajamar-game-of-prompts
+git clone https://github.com/davidop/azure-cloud-lab-2026.git
+cd azure-cloud-lab-2026
 npm run check
 npm ci --prefix workspaces/david-gsd
 npm --prefix workspaces/david-gsd run dev

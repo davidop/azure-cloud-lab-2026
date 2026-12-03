@@ -3,7 +3,7 @@
 Last reviewed: 2026-11-29 (initial statement proposed; no conformity assessment completed).
 
 ## Scope and commitment
-Original Game of Prompts dashboard, presentation and educational starter; new Azure Cloud Lab Slidev deck and TaskForge AI UI. New content is not covered by historical evidence.
+Original AI-native by design dashboard, presentation and educational starter; new Azure Cloud Lab Slidev deck and TaskForge AI UI. New content is not covered by historical evidence.
 
 We aim for WCAG 2.2 Level AA on web content and equivalent accessibility practices for other media and tools. This is a target, **not a certification or claim of conformance**. Tested assistive technologies and supported combinations are not yet established.
 

@@ -1,11 +1,11 @@
 # Contribuir / Contributing
 
-Gracias por ayudar a que **Game of Prompts** sea un experimento abierto, verificable y útil.
+Gracias por ayudar a que **AI-native by design** sea un experimento abierto, verificable y útil.
 
 ## Antes de empezar / Before you start
 
 1. Lee el [PRD común](docs/02-documento-funcional.md) y los [criterios de aceptación](evaluation/README.md).
-2. Busca si existe una [issue](https://github.com/davidop/tajamar-game-of-prompts/issues) relacionada.
+2. Busca si existe una [issue](https://github.com/davidop/azure-cloud-lab-2026/issues) relacionada.
 3. Abre una issue para cambios de alcance o nuevas metodologías antes de enviar una PR grande.
 4. Trabaja en una rama propia; evita modificar los snapshots publicados sin explicar el motivo.
 5. Mantén **sin implementación** el directorio `starter/`.
