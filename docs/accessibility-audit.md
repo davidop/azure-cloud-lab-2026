@@ -26,3 +26,7 @@ For every subsequent evaluation record date, commit, test environment, exact sco
 ## Azure Cloud Lab increment (2026-12-02)
 
 New scope: `presentation/azure-cloud-lab/slides.md` and `src/TaskForge.Api/wwwroot/index.html`. Build/smoke tests are not accessibility evidence. Manual keyboard, zoom, focus, contrast and screen-reader testing pending. Static axe scope can inspect the initial API page but not live results or Slidev navigation; record actual evidence before claiming any coverage.
+
+## Command Center increment (2026-12-03)
+
+New scope: dashboard/command-center.html and its dynamic results. Native buttons, links, table headers, visible focus, live status and no animation are included. CI verifies actual workflows; manual keyboard, zoom, screen reader and dynamic axe review are pending. No conformance claim.
