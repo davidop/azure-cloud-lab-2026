@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "presentation/azure-cloud-lab/style.css"
+        ],
+        "createdAt": "2026-12-04T12:48:44.872Z",
+        "reason": "Intentional deck design: 8px radius is subtle softening, 3px blue top accent is a deliberate branded card pattern consistent across all acl-card instances"
+      }
+    ]
+  }
+}
