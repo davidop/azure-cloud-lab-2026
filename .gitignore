@@ -24,3 +24,6 @@ demos/
 .env
 .env.*
 !.env.example
+
+# Local tool caches and presenter-only planning state
+.impeccable/hook.cache.json
